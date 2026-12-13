@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm install --include=dev && TZ=Asia/Kolkata DATABASE_PATH=./seed-data/ticketbox-db npx ts-node scripts/seed.ts",
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "seed-data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ]
+}

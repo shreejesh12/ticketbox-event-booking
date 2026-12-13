@@ -17,7 +17,11 @@ const ToastContext = createContext<ToastState | undefined>(undefined);
 const toneClasses: Record<ToastTone, string> = {
   success: 'border-success-500/30 bg-success-500/10 text-success-500',
   error: 'border-danger-500/30 bg-danger-500/10 text-danger-500 dark:text-danger-300',
+<<<<<<< HEAD
   info: 'border-brand-400/30 bg-ink-200 text-ink-800 dark:text-ink-300',
+=======
+  info: 'border-brand-400/30 bg-brand-500/10 text-brand-700 dark:text-brand-300',
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 };
 
 let nextId = 1;

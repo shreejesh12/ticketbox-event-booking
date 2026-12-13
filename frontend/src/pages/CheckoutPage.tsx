@@ -10,19 +10,29 @@ const paymentOptions = [
   { value: 'demo_upi', label: 'Demo UPI', description: 'Simulated UPI choice; no payment app is opened.' },
   { value: 'demo_at_venue', label: 'Pay at venue (demo)', description: 'A demo selection only; no real reservation is sent.' },
 ] as const;
+<<<<<<< HEAD
 const seatRows = 'ABCDEFGHIJ'.split('');
 const seatColumns = Array.from({ length: 12 }, (_, index) => index + 1);
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
 export default function CheckoutPage() {
   const { eventId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+<<<<<<< HEAD
   const initialSeats = useMemo(() => (searchParams.get('seats') ?? '').split(',').filter(Boolean), [searchParams]);
   const [seats, setSeats] = useState(initialSeats);
   const requestedTickets = Number(searchParams.get('tickets'));
   const ticketCount = seats.length || (Number.isInteger(requestedTickets) && requestedTickets > 0 ? requestedTickets : 0);
   const [event, setEvent] = useState<Event | null>(null);
   const [takenSeats, setTakenSeats] = useState<string[]>([]);
+=======
+  const seats = useMemo(() => (searchParams.get('seats') ?? '').split(',').filter(Boolean), [searchParams]);
+  const requestedTickets = Number(searchParams.get('tickets'));
+  const ticketCount = seats.length || (Number.isInteger(requestedTickets) && requestedTickets > 0 ? requestedTickets : 0);
+  const [event, setEvent] = useState<Event | null>(null);
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   const [paymentMethod, setPaymentMethod] = useState<string>('demo_card');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -30,6 +40,7 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const controller = new AbortController();
+<<<<<<< HEAD
     void Promise.all([
       api.getEvent(Number(eventId), controller.signal),
       api.eventSeats(Number(eventId), controller.signal),
@@ -38,6 +49,11 @@ export default function CheckoutPage() {
         if (controller.signal.aborted) return;
         setEvent(eventResult.event);
         setTakenSeats(seatResult.seats);
+=======
+    void api.getEvent(Number(eventId), controller.signal)
+      .then(({ event: result }) => {
+        if (!controller.signal.aborted) setEvent(result);
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       })
       .catch((caught: unknown) => {
         if (!controller.signal.aborted) setError(caught instanceof Error ? caught.message : 'Could not load checkout');
@@ -62,6 +78,7 @@ export default function CheckoutPage() {
     }
   }
 
+<<<<<<< HEAD
   function toggleSeat(seat: string) {
     setSeats((current) => current.includes(seat)
       ? current.filter((value) => value !== seat)
@@ -71,13 +88,27 @@ export default function CheckoutPage() {
   const validSeats = seats.every((seat) => /^[A-J](?:[1-9]|1[0-2])$/.test(seat))
     && new Set(seats).size === seats.length;
 
+=======
+  const validSeats = seats.length > 0
+    && seats.every((seat) => /^[A-J](?:[1-9]|1[0-2])$/.test(seat))
+    && new Set(seats).size === seats.length;
+
+  if (!ticketCount || (seats.length > 0 && !validSeats)) {
+    return <p className="card mx-auto max-w-3xl">No valid tickets were selected. <Link className="underline" to={`/book/${eventId}/tickets`}>Choose tickets</Link>.</p>;
+  }
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   if (loading) return <p className="card mx-auto max-w-3xl" role="status">Loading checkout…</p>;
   if (error && !event) return <p className="card mx-auto max-w-3xl" role="alert">{error}</p>;
   if (!event) return <p className="card mx-auto max-w-3xl" role="alert">Event not found.</p>;
 
   const seated = usesSeatSelection(event.category);
+<<<<<<< HEAD
   if (!validSeats || (!seated && !ticketCount)) {
     return <p className="card mx-auto max-w-3xl">No valid tickets were selected. <Link className="underline" to={`/book/${eventId}/${seated ? 'seats' : 'tickets'}`}>Choose {seated ? 'seats' : 'tickets'}</Link>.</p>;
+=======
+  if (seated && !seats.length) {
+    return <p className="card mx-auto max-w-3xl">Choose assigned seats before checkout. <Link className="underline" to={`/book/${eventId}/seats`}>Choose seats</Link>.</p>;
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   }
   if (!seated && seats.length) {
     return <p className="card mx-auto max-w-3xl">This event uses ticket quantities. <Link className="underline" to={`/book/${eventId}/tickets`}>Choose tickets</Link>.</p>;
@@ -85,12 +116,16 @@ export default function CheckoutPage() {
 
   const total = event.price * ticketCount;
   const selectionLabel = seats.length ? seats.join(', ') : `${ticketCount} ${ticketCount === 1 ? 'ticket' : 'tickets'}`;
+<<<<<<< HEAD
   const seatLimit = Math.min(10, event.seatsAvailable);
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <Link to={`/book/${event.id}/${seated ? 'seats' : 'tickets'}`} className="btn-ghost">← Change {seated ? 'seats' : 'quantity'}</Link>
       <header>
+<<<<<<< HEAD
         <p className="eyebrow text-ink-800 dark:text-ink-300">FINAL STEP · REVIEW</p>
         <h1 className="mt-1 font-display text-3xl sm:text-4xl">Confirm your booking</h1>
       </header>
@@ -154,11 +189,18 @@ export default function CheckoutPage() {
           </div>
         </section>
       ) : null}
+=======
+        <p className="eyebrow text-brand-700">FINAL STEP · REVIEW</p>
+        <h1 className="mt-1 font-display text-3xl sm:text-4xl">Confirm your booking</h1>
+      </header>
+      {error ? <p role="alert" className="rounded-xl bg-danger-500/10 px-4 py-3 text-sm text-danger-500">{error}</p> : null}
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_20rem]">
         <section className="ticket-frame overflow-hidden rounded-2xl">
           <EventArtwork category={event.category} title={event.name} imageUrl={event.imageUrl} className="h-48 sm:h-60" />
           <div className="space-y-4 p-5 sm:p-7">
             <div>
+<<<<<<< HEAD
               <p className="eyebrow text-ink-800 dark:text-ink-300">Event</p>
               <h2 className="mt-1 font-display text-2xl">{event.name}</h2>
               <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">{event.venue} · {formatDateTime(event.startsAt)}</p>
@@ -169,6 +211,18 @@ export default function CheckoutPage() {
             </div>
             {event.externalUrl ? (
               <a className="text-sm font-semibold text-ink-800 underline dark:text-ink-200" href={event.externalUrl} target="_blank" rel="noreferrer">
+=======
+              <p className="eyebrow text-brand-700">Event</p>
+              <h2 className="mt-1 font-display text-2xl">{event.name}</h2>
+              <p className="mt-1 text-sm text-ink-500">{event.venue} · {formatDateTime(event.startsAt)}</p>
+            </div>
+            <div className="rounded-xl bg-ink-50 p-4">
+              <p className="eyebrow text-ink-400">{seated ? 'Selected seats' : 'Tickets'}</p>
+              <p className="mt-2 font-semibold">{selectionLabel}</p>
+            </div>
+            {event.externalUrl ? (
+              <a className="text-sm font-semibold text-brand-700 underline" href={event.externalUrl} target="_blank" rel="noreferrer">
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                 Review the official event listing
               </a>
             ) : null}
@@ -177,6 +231,7 @@ export default function CheckoutPage() {
         <aside className="card h-fit space-y-5">
           <h2 className="font-display text-xl">Order summary</h2>
           <div className="flex justify-between gap-4 text-sm">
+<<<<<<< HEAD
             <span className="text-ink-600 dark:text-ink-300">{ticketCount} × {formatPrice(event.price)}</span>
             <span>{formatPrice(total)}</span>
           </div>
@@ -210,6 +265,38 @@ export default function CheckoutPage() {
           </div>
           <button type="button" className="btn-primary w-full" disabled={submitting || !ticketCount} onClick={() => void confirmBooking()}>
             {submitting ? 'Confirming…' : seated && !ticketCount ? 'Choose seats to continue' : 'Confirm demo booking'}
+=======
+            <span className="text-ink-500">{ticketCount} × {formatPrice(event.price)}</span>
+            <span>{formatPrice(total)}</span>
+          </div>
+          <div className="flex justify-between border-t border-ink-200 pt-4 font-semibold">
+            <span>Total</span><span className="font-display text-xl">{formatPrice(total)}</span>
+          </div>
+          <fieldset className="space-y-2">
+            <legend className="eyebrow mb-2 text-ink-500">Demo payment option</legend>
+            {paymentOptions.map((option) => (
+              <label key={option.value} className="flex cursor-pointer gap-3 rounded-xl border border-ink-200 p-3 transition hover:border-brand-400">
+                <input
+                  type="radio"
+                  name="payment-method"
+                  value={option.value}
+                  checked={paymentMethod === option.value}
+                  onChange={() => setPaymentMethod(option.value)}
+                  className="mt-1 accent-brand-600"
+                />
+                <span>
+                  <span className="block text-sm font-semibold">{option.label}</span>
+                  <span className="mt-0.5 block text-xs leading-4 text-ink-500">{option.description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="rounded-xl border border-brand-300/50 bg-brand-50 p-4 text-xs leading-5 text-ink-700">
+            Demo only: no card details, payment credentials, or real money are collected. Booking inventory is simulated.
+          </div>
+          <button type="button" className="btn-primary w-full" disabled={submitting} onClick={() => void confirmBooking()}>
+            {submitting ? 'Confirming…' : 'Confirm demo booking'}
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           </button>
         </aside>
       </div>

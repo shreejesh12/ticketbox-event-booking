@@ -51,9 +51,15 @@ export default function MovieDetailPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <Link to="/movies" className="btn-ghost">← All movies</Link>
       <section className="grid overflow-hidden rounded-[1.75rem] bg-ink-950 text-white shadow-lift lg:grid-cols-[minmax(17rem,0.8fr)_1.2fr]">
+<<<<<<< HEAD
         <EventArtwork category="movie" imageUrl={movie.backdropUrl ?? movie.posterUrl} showListingLabel={false} className="min-h-[22rem] lg:min-h-[34rem]" />
         <div className="flex flex-col justify-center p-6 sm:p-10">
           <p className="eyebrow text-ink-300">NOW PLAYING · TMDb</p>
+=======
+        <EventArtwork category="movie" title={movie.title} imageUrl={movie.backdropUrl ?? movie.posterUrl} className="min-h-[22rem] lg:min-h-[34rem]" />
+        <div className="flex flex-col justify-center p-6 sm:p-10">
+          <p className="eyebrow text-brand-300">NOW PLAYING · TMDb</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight sm:text-5xl">{movie.title}</h1>
           <p className="mt-4 text-sm text-ink-200">
             {movie.genres.join(' · ') || 'Movie'}{movie.runtime ? ` · ${movie.runtime} min` : ''}
@@ -77,7 +83,11 @@ export default function MovieDetailPage() {
       </section>
 
       <section className="surface overflow-hidden">
+<<<<<<< HEAD
         <div role="tablist" aria-label="Movie details" className="movie-detail-tabs flex overflow-x-auto border-b border-ink-200 dark:border-ink-700">
+=======
+        <div role="tablist" aria-label="Movie details" className="flex overflow-x-auto border-b border-ink-200">
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           {tabs.map((item) => (
             <button
               key={item}
@@ -86,7 +96,11 @@ export default function MovieDetailPage() {
               aria-selected={tab === item}
               onClick={() => setTab(item)}
               className={`whitespace-nowrap border-b-2 px-5 py-4 text-sm font-semibold ${
+<<<<<<< HEAD
                 tab === item ? 'border-brand-600 text-ink-800 dark:text-white' : 'border-transparent text-ink-500'
+=======
+                tab === item ? 'border-brand-600 text-brand-800' : 'border-transparent text-ink-500'
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
               }`}
             >
               {item}
@@ -120,6 +134,7 @@ export default function MovieDetailPage() {
             <div id="showtimes" className="space-y-3">
               {screeningError ? <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">{screeningError}</p> : null}
               {screenings.length ? screenings.map((event) => (
+<<<<<<< HEAD
                 <div key={event.id} className="movie-showtime-row flex flex-col gap-4 rounded-xl border border-ink-200 bg-white p-4 text-ink-900 dark:border-ink-700 dark:bg-ink-900 dark:text-white sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold text-ink-900 dark:text-white">{formatDateTime(event.startsAt)}</p>
@@ -129,6 +144,17 @@ export default function MovieDetailPage() {
                   <div className="flex shrink-0 items-center justify-between gap-4 sm:justify-end">
                     <span className="font-display text-xl text-ink-900 dark:text-white">{formatPrice(event.price)}</span>
                     <button type="button" className="btn-primary" onClick={() => requestBooking(event)}>Book</button>
+=======
+                <div key={event.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-ink-50 p-4">
+                  <div>
+                    <p className="font-semibold">{event.venue}</p>
+                    <p className="mt-1 text-sm text-ink-500">{formatDateTime(event.startsAt)}</p>
+                    <p className="mt-1 text-xs text-ink-400">{event.seatsAvailable} demo seats available</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="font-display text-xl">{formatPrice(event.price)}</span>
+                    <button type="button" className="btn-primary" onClick={() => requestBooking(event)}>Choose seats</button>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                   </div>
                 </div>
               )) : (

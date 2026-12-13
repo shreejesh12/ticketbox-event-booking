@@ -41,7 +41,11 @@ export default function TicketSelectionPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <Link to={`/events/${event.id}`} className="btn-ghost">← Back to event</Link>
       <header>
+<<<<<<< HEAD
         <p className="eyebrow text-ink-800">TICKET QUANTITY</p>
+=======
+        <p className="eyebrow text-brand-700">TICKET QUANTITY</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         <h1 className="mt-1 font-display text-3xl sm:text-4xl">{event.name}</h1>
         <p className="mt-2 text-sm text-ink-500">{event.venue} · {formatDateTime(event.startsAt)}</p>
       </header>

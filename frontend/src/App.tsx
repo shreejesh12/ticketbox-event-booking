@@ -18,8 +18,11 @@ import CheckoutPage from './pages/CheckoutPage';
 import BookingConfirmationPage from './pages/BookingConfirmationPage';
 import AccountPage from './pages/AccountPage';
 import RegisterPage from './pages/RegisterPage';
+<<<<<<< HEAD
 import SavedPage from './pages/SavedPage';
 import TheatrePage from './pages/TheatrePage';
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
 function AdminRoute() {
   const { user } = useAuth();
@@ -45,12 +48,19 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<LandingPage />} />
           <Route path="/events" element={<EventsPage />} />
+<<<<<<< HEAD
           <Route path="/theatre" element={<TheatrePage />} />
           <Route path="/events/:id" element={<EventPage />} />
           <Route path="/movies" element={<EventCollectionPage mode="movies" />} />
           <Route path="/movies/:id" element={<MovieDetailPage />} />
           <Route path="/shows" element={<Navigate to="/theatre" replace />} />
           <Route path="/saved" element={<SavedPage />} />
+=======
+          <Route path="/events/:id" element={<EventPage />} />
+          <Route path="/movies" element={<EventCollectionPage mode="movies" />} />
+          <Route path="/movies/:id" element={<MovieDetailPage />} />
+          <Route path="/shows" element={<EventCollectionPage mode="shows" />} />
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <Route
             path="/bookings"
             element={

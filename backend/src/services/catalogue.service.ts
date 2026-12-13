@@ -1,6 +1,9 @@
 import db from '../db';
+<<<<<<< HEAD
 import fs from 'node:fs';
 import path from 'node:path';
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 import { ApiError, notFound } from '../errors';
 
 const ticketmasterEndpoint = 'https://app.ticketmaster.com/discovery/v2/events.json';
@@ -54,8 +57,11 @@ export interface MovieSummary {
   originalLanguage: string;
   voteAverage: number;
   genreIds: number[];
+<<<<<<< HEAD
   genres?: string[];
   runtime?: number | null;
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 }
 
 export interface MovieDetails extends MovieSummary {
@@ -142,6 +148,7 @@ async function fetchTmdb<T>(path: string): Promise<T> {
   return await response.json() as T;
 }
 
+<<<<<<< HEAD
 function listSeededMovies(): MovieSummary[] {
   const file = path.resolve(__dirname, '../../data/movies.json');
   const rows = JSON.parse(fs.readFileSync(file, 'utf8')) as Array<{
@@ -165,18 +172,24 @@ function listSeededMovies(): MovieSummary[] {
 
 export async function listNowPlayingMovies(): Promise<MovieSummary[]> {
   if (!process.env.TMDB_ACCESS_TOKEN) return listSeededMovies();
+=======
+export async function listNowPlayingMovies(): Promise<MovieSummary[]> {
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   const response = await fetchTmdb<TmdbResponse>('/movie/now_playing?region=IN&language=en-IN&page=1');
   return (response.results ?? []).map(movieSummary);
 }
 
 export async function getMovieDetails(id: number): Promise<MovieDetails> {
   if (!Number.isInteger(id) || id < 1) throw notFound('Movie not found');
+<<<<<<< HEAD
   if (!process.env.TMDB_ACCESS_TOKEN) {
     const row = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../data/movies.json'), 'utf8')) as Array<{ id: number; title: string; overview: string; posterLocal: string; backdropLocal?: string; genres: string[]; language: string; runtime: number; rating: number; releaseDate: string }>;
     const movie = row.find((item) => item.id === id);
     if (!movie) throw notFound('Movie not found');
     return { id: movie.id, title: movie.title, overview: movie.overview, posterUrl: movie.posterLocal, backdropUrl: movie.backdropLocal ?? movie.posterLocal, releaseDate: movie.releaseDate, originalLanguage: movie.language.toLowerCase().slice(0, 2), voteAverage: movie.rating, genreIds: [], genres: movie.genres, runtime: movie.runtime, cast: [], director: null, trailerUrl: null };
   }
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   const movie = await fetchTmdb<TmdbMovie>(`/movie/${id}?language=en-IN&append_to_response=credits,videos`);
   const trailer = movie.videos?.results?.find((video) => video.site === 'YouTube' && video.type === 'Trailer' && video.official);
   return {
@@ -197,9 +210,13 @@ function upsertTicketmasterEvent(event: TicketmasterEvent): number | null {
   const venue = event._embedded?.venues?.[0];
   if (!startsAt || new Date(startsAt).getTime() <= Date.now() || !imageUrl || price === undefined || !venue) return null;
 
+<<<<<<< HEAD
   const venueName = venue.name?.trim() ?? '';
   const cityName = venue.city?.name ?? 'Mumbai';
   const location = [venueName, ...(venueName.toLowerCase().endsWith(cityName.toLowerCase()) ? [] : [cityName]), venue.address?.line1].filter(Boolean).join(', ');
+=======
+  const location = [venue.name, venue.city?.name ?? 'Mumbai', venue.address?.line1].filter(Boolean).join(', ');
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   const category = mapCategory(event.classifications?.[0]?.segment?.name ?? '');
   const existing = db.prepare('SELECT id FROM events WHERE source = ? AND external_id = ?')
     .get('ticketmaster', event.id) as { id: number } | undefined;

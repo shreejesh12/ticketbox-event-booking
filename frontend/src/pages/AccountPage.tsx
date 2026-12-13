@@ -6,7 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import { api, type Event } from '../lib/api';
 import { useBookingGate } from '../lib/bookingGate';
 import { savedEventIds } from '../lib/savedEvents';
+<<<<<<< HEAD
 import { useTheme, type Theme } from '../theme';
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
 type AccountSection = 'saved-events' | 'payment-methods' | 'settings';
 const validSections: AccountSection[] = ['saved-events', 'payment-methods', 'settings'];
@@ -16,7 +19,10 @@ export default function AccountPage() {
   const sectionIsValid = validSections.includes(section as AccountSection);
   const currentSection = sectionIsValid ? section as AccountSection : 'saved-events';
   const { user } = useAuth();
+<<<<<<< HEAD
   const { theme, setTheme } = useTheme();
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   const { requestBooking } = useBookingGate();
   const [events, setEvents] = useState<Event[]>([]);
   const [savedIds] = useState(savedEventIds);
@@ -49,17 +55,28 @@ export default function AccountPage() {
   if (!sectionIsValid) return <Navigate to="/profile" replace />;
 
   return (
+<<<<<<< HEAD
     <div className="account-layout mx-auto grid max-w-6xl gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="space-y-4">
         <div className="card">
           <p className="eyebrow text-ink-700 dark:text-ink-300">MY ACCOUNT</p>
+=======
+    <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="space-y-4">
+        <div className="card">
+          <p className="eyebrow text-brand-600 dark:text-brand-300">MY ACCOUNT</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <p className="mt-2 truncate font-semibold">{user?.name}</p>
           <p className="mt-1 truncate text-xs text-ink-500 dark:text-ink-300">{user?.email}</p>
         </div>
         <AccountNavigation />
       </aside>
       <section className="card min-h-80">
+<<<<<<< HEAD
         <p className="eyebrow text-ink-700 dark:text-ink-300">ACCOUNT</p>
+=======
+        <p className="eyebrow text-brand-600 dark:text-brand-300">ACCOUNT</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         <h1 className="mt-1 font-display text-3xl">{title}</h1>
 
         {currentSection === 'saved-events' ? (
@@ -92,6 +109,7 @@ export default function AccountPage() {
 
         {currentSection === 'settings' ? (
           <div className="mt-6 max-w-2xl space-y-5">
+<<<<<<< HEAD
             <fieldset className="rounded-xl border border-ink-200 p-4 dark:border-ink-700">
               <legend className="px-1 text-sm font-semibold">Appearance</legend>
               <p className="mb-3 text-xs text-ink-500 dark:text-ink-300">Choose light or dark. Your choice is saved on this device.</p>
@@ -99,6 +117,8 @@ export default function AccountPage() {
                 {(['light', 'dark'] as Theme[]).map((value) => <label key={value} className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-2 text-sm capitalize ${theme === value ? 'border-brand-500 bg-brand-500/10' : 'border-ink-200 dark:border-ink-700'}`}><input type="radio" name="appearance" value={value} checked={theme === value} onChange={() => setTheme(value)} className="accent-brand-500" />{value}</label>)}
               </div>
             </fieldset>
+=======
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
             <label className="flex items-start gap-3 rounded-xl border border-ink-200 p-4 dark:border-ink-700">
               <input
                 type="checkbox"

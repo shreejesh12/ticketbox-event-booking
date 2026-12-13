@@ -53,17 +53,28 @@ export default function MyBookingsPage() {
   const visible = tab === 'upcoming' ? upcoming : past;
 
   return (
+<<<<<<< HEAD
     <div className="account-layout mx-auto grid max-w-6xl gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="space-y-4">
         <div className="card">
           <p className="eyebrow text-ink-700 dark:text-ink-300">MY ACCOUNT</p>
+=======
+    <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <aside className="space-y-4">
+        <div className="card">
+          <p className="eyebrow text-brand-600 dark:text-brand-300">MY ACCOUNT</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <p className="mt-2 font-semibold">Your tickets, all in one place</p>
         </div>
         <AccountNavigation />
       </aside>
       <section className="space-y-5">
         <header className="card">
+<<<<<<< HEAD
           <p className="eyebrow text-ink-700 dark:text-ink-300">YOUR TICKETS</p>
+=======
+          <p className="eyebrow text-brand-600 dark:text-brand-300">YOUR TICKETS</p>
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <h1 className="mt-1 font-display text-3xl">My bookings</h1>
           <p className="mt-2 text-sm text-ink-500 dark:text-ink-300">View upcoming plans and tickets from past events.</p>
           <div role="tablist" aria-label="Booking history" className="mt-5 flex gap-2">
@@ -75,7 +86,11 @@ export default function MyBookingsPage() {
                 aria-selected={tab === item}
                 onClick={() => setTab(item)}
                 className={`rounded-full px-4 py-2 text-sm font-semibold capitalize ${
+<<<<<<< HEAD
                   tab === item ? 'bg-brand-500 text-ink-950 dark:text-ink-950' : 'bg-ink-100 text-ink-600 dark:bg-ink-700 dark:text-ink-200'
+=======
+                  tab === item ? 'bg-brand-400 text-ink-950' : 'bg-ink-100 text-ink-600 dark:bg-ink-700 dark:text-ink-200'
+>>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                 }`}
               >
                 {item} <span className="ml-1 opacity-70">({item === 'upcoming' ? upcoming.length : past.length})</span>

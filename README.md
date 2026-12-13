@@ -7,11 +7,7 @@ A full-stack event ticket booking application: visitors explore events without a
 ## What it does
 
 - **Accounts.** Register and sign in. Passwords are hashed with bcrypt, sessions are stateless JWTs, and booking, cancellations and account-specific routes require a valid token.
-<<<<<<< HEAD
 - **Browse.** The local seed provides a curated catalogue of Mumbai listings with locally stored event artwork. Ticketmaster/TMDb provider data remains optional. Seeded prices reflect published starting prices; seat counts are illustrative demo inventory, not live availability.
-=======
-- **Browse.** Anyone can explore real Mumbai events from Ticketmaster and currently playing movies from TMDb, filter event listings, and open details without signing in. There are no fictional fallback listings.
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 - **Book.** Movies, concerts and theatre use assigned seats; sports and other events use ticket quantities. Choose a demo card, UPI or pay-at-venue option; no payment credentials are collected and no money is processed.
 - **Real movie screenings.** TMDb supplies movie metadata and artwork, not cinema showtimes. Admins can add verified screening sessions and link them to the movie's TMDb ID.
 - **Sign in.** Password accounts plus optional Google and Microsoft OAuth, enabled only when provider credentials are configured.
@@ -41,11 +37,7 @@ backend/
     middleware/   the auth guard and the admin check
     db.ts         connection, migrations, test reset
   migrations/    001-004, schema, seats, catalogue metadata and OAuth identities
-<<<<<<< HEAD
   scripts/       migrate.ts, seed.ts, seed-catalogue.ts, seed-movies.ts
-=======
-  scripts/       migrate.ts, seed.ts
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   tests/         17 suites, 105 tests
 frontend/
   src/
@@ -71,21 +63,13 @@ Prerequisites: Node.js 22.x, and npm.
 cd backend
 npm install
 npm run migrate               # create the SQLite database and schema
-<<<<<<< HEAD
 npm run seed                  # demo accounts and curated catalogue listings
-=======
-npm run seed                  # optional: demo accounts only; no sample event listings
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 npm run dev                   # http://localhost:4000
 ```
 
 Copy `backend/.env.example` to `backend/.env` and configure the provider values you want to use. Copy `frontend/.env.example` to `frontend/.env` for Google/Microsoft public client IDs. Keep all provider secrets in `backend/.env`; never commit `.env` files.
 
-<<<<<<< HEAD
 Ticketmaster requires `TICKETMASTER_API_KEY`; the app requests events for Mumbai, India. Ticketmaster may return no results for this region. If `TMDB_ACCESS_TOKEN` is unset, `/movies` uses the curated local film catalogue and poster files; when configured, the existing live TMDb feed is used. TMDb does not provide cinema schedules; seeded local screenings are demo examples, not live showtimes. Add verified screenings from the admin area and set the matching TMDb movie ID for real sessions. Google requires `GOOGLE_CLIENT_ID` on the backend and `VITE_GOOGLE_CLIENT_ID` on the frontend. Microsoft requires `MICROSOFT_CLIENT_ID` and `MICROSOFT_TENANT_ID` in both environments. OAuth buttons remain unavailable until configured.
-=======
-Ticketmaster requires `TICKETMASTER_API_KEY`; the app requests events for Mumbai, India. Ticketmaster may return no results for this region, in which case the app shows an explicit empty state. TMDb requires `TMDB_ACCESS_TOKEN` for real movie data and posters. The TMDb API does not provide cinema schedules; add verified sessions from the admin area and set the matching TMDb movie ID. Google requires `GOOGLE_CLIENT_ID` on the backend and `VITE_GOOGLE_CLIENT_ID` on the frontend. Microsoft requires `MICROSOFT_CLIENT_ID` and `MICROSOFT_TENANT_ID` in both environments. OAuth buttons remain unavailable until configured.
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
 The local default database is `backend/data/app.db`. For anything other than local testing, set `JWT_SECRET` to a long random value through the host or a private environment file.
 
@@ -110,11 +94,7 @@ The Vite dev proxy sends `/api` to the backend. If your frontend and API are hos
 
 ### Demo accounts
 
-<<<<<<< HEAD
 The seed script creates two demo accounts, 20 curated Mumbai event listings, and 8 movie catalogue entries:
-=======
-The seed script creates two demo accounts and does not create fictional listings:
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -149,13 +129,8 @@ All routes are under `/api`. Event browsing routes, register, login, and health 
 | GET | /events | Public | Upcoming events, soonest first |
 | GET | /events/search | Public | `name`, `venue`, `category`, `from`, `to`, `minPrice`, `maxPrice` |
 | GET | /catalogue/status | Public | Configured provider status and catalogue city |
-<<<<<<< HEAD
 | GET | /catalogue/movies | Public | TMDb currently-playing movies for India, or local curated movies when no TMDb token is configured |
 | GET | /catalogue/movies/:id | Public | TMDb movie detail when configured; local curated movie details otherwise |
-=======
-| GET | /catalogue/movies | Public | TMDb currently-playing movies for India |
-| GET | /catalogue/movies/:id | Public | TMDb movie detail, cast, credits and official trailer |
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 | GET | /events/:id | Public | One event |
 | GET | /events/:id/seats | Public | Seat labels already reserved |
 | POST | /events | Admin | `{ eventCode, name, venue, category, startsAt, price, seatsAvailable }` |

@@ -33,67 +33,38 @@ export default function RegisterPage() {
 
   return (
     <AuthShell
-<<<<<<< HEAD
     >
       <p className="eyebrow font-mono text-brand-600 dark:text-brand-400">JOIN TICKETBOX</p>
-=======
-      eyebrow="YOUR NEXT EXPERIENCE"
-      headline="Make an account, keep your seats."
-      blurb="One account for every booking, ticket and cancellation. Browse the catalogue before creating an account."
-    >
-      <p className="eyebrow font-mono text-brand-700">JOIN TICKETBOX</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       <h2 className="mt-1 font-sans text-2xl font-semibold tracking-tight">Create your account</h2>
       <p className="mt-1 text-sm text-ink-500">It takes a minute, then you can book.</p>
 
       <form className="mt-6 space-y-4" onSubmit={onSubmit}>
-<<<<<<< HEAD
         <Field label="Full name" htmlFor="register-name"><span className="auth-input-wrap"><span className="auth-field-icon" aria-hidden="true">♙</span>
           <input
             id="register-name"
-=======
-        <Field label="Full name">
-          <input
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
             className="input"
             value={name}
             onChange={(event) => setName(event.target.value)}
             autoComplete="name"
             required
-<<<<<<< HEAD
           /></span>
         </Field>
 
         <Field label="Email" htmlFor="register-email"><span className="auth-input-wrap"><span className="auth-field-icon" aria-hidden="true">✉</span>
           <input
             id="register-email"
-=======
-          />
-        </Field>
-
-        <Field label="Email">
-          <input
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
             className="input"
             type="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
             required
-<<<<<<< HEAD
           /></span>
         </Field>
 
         <Field label="Password" htmlFor="register-password" hint="At least 8 characters"><span className="auth-input-wrap"><span className="auth-field-icon" aria-hidden="true">⌑</span>
           <input
             id="register-password"
-=======
-          />
-        </Field>
-
-        <Field label="Password" hint="At least 8 characters">
-          <input
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
             className="input"
             type="password"
             value={password}
@@ -101,11 +72,7 @@ export default function RegisterPage() {
             autoComplete="new-password"
             minLength={8}
             required
-<<<<<<< HEAD
           /></span>
-=======
-          />
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         </Field>
 
         {error ? (
@@ -121,15 +88,9 @@ export default function RegisterPage() {
 
       <SocialSignIn />
 
-<<<<<<< HEAD
       <p className="mt-4 text-center text-sm text-ink-500 dark:text-ink-300">
         Already have an account?{' '}
         <Link to="/login" state={{ from }} className="font-semibold text-brand-600 underline-offset-2 hover:underline dark:text-brand-400">
-=======
-      <p className="mt-4 text-center text-sm text-ink-500">
-        Already have an account?{' '}
-        <Link to="/login" state={{ from }} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           Sign in
         </Link>
       </p>

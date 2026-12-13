@@ -61,11 +61,7 @@ export default function AdminPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-<<<<<<< HEAD
           <p className="eyebrow text-ink-700 dark:text-ink-300">Catalogue</p>
-=======
-          <p className="eyebrow text-brand-600 dark:text-brand-300">Catalogue</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <h1 className="mt-1.5 font-sans text-3xl font-semibold leading-tight tracking-tight">Manage events</h1>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">
             {events.length} upcoming event{events.length === 1 ? '' : 's'} · {totalSeats} seats on sale
@@ -93,11 +89,7 @@ export default function AdminPage() {
           { label: 'Sold out', value: loading ? '—' : soldOutEvents, note: 'Events with no seats left' },
         ].map((metric) => (
           <div key={metric.label} className="surface relative overflow-hidden p-5">
-<<<<<<< HEAD
             <div aria-hidden="true" className="absolute -right-7 -top-8 h-24 w-24 rounded-full bg-ink-500/10 blur-xl" />
-=======
-            <div aria-hidden="true" className="absolute -right-7 -top-8 h-24 w-24 rounded-full bg-brand-400/10 blur-xl" />
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
             <p className="relative text-xs font-medium uppercase tracking-[0.12em] text-ink-500 dark:text-ink-300">{metric.label}</p>
             <p className="relative mt-3 font-sans text-3xl font-semibold tracking-tight text-ink-950 dark:text-white">{metric.value}</p>
             <p className="relative mt-1 text-xs text-ink-400 dark:text-ink-400">{metric.note}</p>

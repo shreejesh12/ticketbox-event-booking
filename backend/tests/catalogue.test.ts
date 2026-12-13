@@ -48,16 +48,10 @@ describe('live catalogue providers', () => {
     expect(JSON.stringify(response.body)).not.toContain('tmdb-private-token');
   });
 
-<<<<<<< HEAD
   it('returns the local curated catalogue when TMDb is not configured', async () => {
     const response = await api().get('/api/catalogue/movies').expect(200);
     expect(response.body.movies.length).toBeGreaterThanOrEqual(8);
     expect(response.body.movies[0]).toMatchObject({ title: 'Dune: Part Two', posterUrl: '/movies/dune-part-two.jpg' });
-=======
-  it('returns a clear configuration error instead of sample movies', async () => {
-    const response = await api().get('/api/catalogue/movies').expect(503);
-    expect(response.body.error).toMatch(/TMDB_ACCESS_TOKEN/);
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   });
 
   it('loads genuine movie records and poster URLs from TMDb', async () => {

@@ -34,22 +34,14 @@ export default function ProfilePage() {
     <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="space-y-4">
         <div className="card">
-<<<<<<< HEAD
           <p className="eyebrow text-ink-700 dark:text-ink-300">MY ACCOUNT</p>
-=======
-          <p className="eyebrow text-brand-600 dark:text-brand-300">MY ACCOUNT</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           <p className="mt-2 truncate font-semibold">{user?.name}</p>
           <p className="mt-1 truncate text-xs text-ink-500 dark:text-ink-300">{user?.email}</p>
         </div>
         <AccountNavigation />
       </aside>
       <section className="card">
-<<<<<<< HEAD
         <p className="eyebrow text-ink-700 dark:text-ink-300">PERSONAL DETAILS</p>
-=======
-        <p className="eyebrow text-brand-600 dark:text-brand-300">PERSONAL DETAILS</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         <h1 className="mt-1 font-display text-3xl">My profile</h1>
         <p className="mt-2 text-sm text-ink-500 dark:text-ink-300">Update the details associated with your TicketBox account.</p>
         {error ? <p role="alert" className="mt-5 rounded-xl bg-danger-500/10 px-4 py-3 text-sm text-danger-500 dark:text-danger-300">{error}</p> : null}

@@ -1,16 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-<<<<<<< HEAD
   safelist: ['tint-blue', 'tint-gold', 'tint-amber', 'tint-peach', 'tint-pink', 'tint-cream', 'tint-violet'],
-=======
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
         brand: {
-<<<<<<< HEAD
           50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74',
           400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c',
           800: '#9a3412', 900: '#7c2d12',
@@ -28,25 +24,6 @@ export default {
           300: '#b8b8b8',
           400: '#858585',
           500: '#555555',
-=======
-          50: '#f1f5f7', 100: '#e2eaed', 200: '#c8d6db', 300: '#a4bac2',
-          400: '#6d8b98', 500: '#2F4858', 600: '#263f4e', 700: '#203542',
-          800: '#192b35', 900: '#13232b',
-        },
-        ink: {
-          50: '#faf8f3', 100: '#f2efe8', 200: '#e1e4e3', 300: '#c2cbcc',
-          400: '#9aa8aa', 500: '#748387', 600: '#58686d', 700: '#3f5055',
-          800: '#2b3b40', 900: '#1d2b30', 950: '#121c20',
-        },
-        white: '#fffdf8',
-        success: {
-          500: '#28745f',
-        },
-        danger: {
-          300: '#e3a49b',
-          400: '#cb776b',
-          500: '#b03a2e',
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         },
       },
       fontFamily: {

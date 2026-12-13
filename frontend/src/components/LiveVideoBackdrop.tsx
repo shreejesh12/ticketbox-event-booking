@@ -12,15 +12,9 @@ export default function LiveVideoBackdrop({ className = '' }: LiveVideoBackdropP
         muted
         playsInline
         preload="auto"
-<<<<<<< HEAD
         poster="/videos/convention-poster.jpg"
       >
         <source src="/videos/convention-crowd.mp4" type="video/mp4" />
-=======
-        poster="/videos/live-music-quito-poster.jpg"
-      >
-        <source src="/videos/live-music-quito.webm" type={'video/webm; codecs="vp8, vorbis"'} />
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       </video>
       <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-ink-950/50 to-ink-950/85" />
     </div>

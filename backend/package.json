@@ -12,11 +12,7 @@
     "test:watch": "jest --watch --runInBand",
     "test:coverage": "jest --runInBand --coverage",
     "migrate": "ts-node scripts/migrate.ts",
-<<<<<<< HEAD
     "seed": "ts-node scripts/seed.ts && ts-node scripts/seed-catalogue.ts && ts-node scripts/seed-movies.ts",
-=======
-    "seed": "ts-node scripts/seed.ts",
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

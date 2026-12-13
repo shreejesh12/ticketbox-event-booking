@@ -70,11 +70,7 @@ export default function SocialSignIn() {
         <span className="px-3 text-xs text-ink-400">or continue with</span>
         <span className="h-px flex-1 bg-ink-200" />
       </div>
-<<<<<<< HEAD
       <div className="auth-social-row flex justify-center gap-3">
-=======
-      <div className="grid gap-3 sm:grid-cols-2">
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         {googleClientId ? (
           <div className={busy ? 'pointer-events-none opacity-60' : 'flex justify-center'}>
             <GoogleOAuthProvider clientId={googleClientId}>
@@ -93,27 +89,17 @@ export default function SocialSignIn() {
             </GoogleOAuthProvider>
           </div>
         ) : (
-<<<<<<< HEAD
           <button type="button" className="auth-social-btn" disabled aria-label="Google sign in unavailable" title="Unavailable">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5"><path fill="#4285F4" d="M21.6 12.23c0-.72-.06-1.42-.18-2.1H12v3.98h5.38a4.6 4.6 0 0 1-2 3.02v2.46h3.24c1.9-1.75 2.98-4.33 2.98-7.36Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.41l-3.24-2.46c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.06v2.54A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.97a6 6 0 0 1 0-3.94V7.49H3.06a10 10 0 0 0 0 9.02l3.35-2.54Z"/><path fill="#EA4335" d="M12 5.91c1.47 0 2.79.5 3.82 1.5l2.86-2.86A9.57 9.57 0 0 0 12 2a10 10 0 0 0-8.94 5.49l3.35 2.54C7.2 7.67 9.4 5.91 12 5.91Z"/></svg>
-=======
-          <button type="button" className="btn-outline w-full justify-center text-xs" disabled>
-            Google · configure client ID
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           </button>
         )}
         <button
           type="button"
-<<<<<<< HEAD
           className="auth-social-btn"
-=======
-          className="btn-outline w-full justify-center"
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
           onClick={() => void signInWithMicrosoft()}
           disabled={!msal || busy}
           title={!msal ? 'Set the Microsoft client ID and tenant ID in frontend/.env' : undefined}
         >
-<<<<<<< HEAD
           <span aria-hidden="true" className="grid h-4 w-4 grid-cols-2 gap-0.5 grayscale">
             <i className="bg-ink-700" /><i className="bg-ink-500" />
             <i className="bg-ink-500" /><i className="bg-ink-700" />
@@ -127,20 +113,6 @@ export default function SocialSignIn() {
           <span className="sr-only">GitHub sign in</span>
         </button>
       </div>
-=======
-          <span aria-hidden="true" className="grid h-4 w-4 grid-cols-2 gap-0.5">
-            <i className="bg-[#f25022]" /><i className="bg-[#7fba00]" />
-            <i className="bg-[#00a4ef]" /><i className="bg-[#ffb900]" />
-          </span>
-          {busy ? 'Connecting…' : microsoftClientId && microsoftTenantId ? 'Microsoft' : 'Microsoft · configure'}
-        </button>
-      </div>
-      {!googleClientId || !microsoftClientId || !microsoftTenantId ? (
-        <p className="text-center text-[11px] leading-5 text-ink-400">
-          Social sign-in becomes available after provider client IDs are set in the frontend and backend environment files.
-        </p>
-      ) : null}
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       {error ? <p role="alert" className="rounded-xl bg-danger-500/10 px-3 py-2 text-xs text-danger-500">{error}</p> : null}
     </div>
   );

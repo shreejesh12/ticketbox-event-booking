@@ -77,12 +77,9 @@ export interface EventInput {
 
 export interface Movie {
   id: number;
-<<<<<<< HEAD
   genres?: string[];
   runtime?: number | null;
   originalLanguageLabel?: string;
-=======
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
   title: string;
   overview: string;
   posterUrl: string | null;
@@ -91,11 +88,8 @@ export interface Movie {
   originalLanguage: string;
   voteAverage: number;
   genreIds: number[];
-<<<<<<< HEAD
   hypeCount?: number;
   certification?: string;
-=======
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 }
 
 export interface MovieDetails extends Movie {

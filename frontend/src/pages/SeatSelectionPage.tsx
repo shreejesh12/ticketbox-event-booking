@@ -68,11 +68,7 @@ export default function SeatSelectionPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <Link to={`/events/${event.id}`} className="btn-ghost">← Back to event</Link>
       <header>
-<<<<<<< HEAD
         <p className="eyebrow text-ink-700 dark:text-ink-300">STEP 1 OF 2 · SELECT SEATS</p>
-=======
-        <p className="eyebrow text-brand-600 dark:text-brand-300">STEP 1 OF 2 · SELECT SEATS</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
         <h1 className="mt-1 font-display text-3xl tracking-tight sm:text-4xl">{event.name}</h1>
         <p className="mt-2 text-sm text-ink-500 dark:text-ink-300">{event.venue} · {formatDateTime(event.startsAt)}</p>
       </header>
@@ -82,11 +78,7 @@ export default function SeatSelectionPage() {
       ) : (
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <section className="surface min-w-0 p-4 sm:p-7">
-<<<<<<< HEAD
             <div className="mx-auto mb-8 max-w-2xl rounded-t-[50%] border-t-4 border-ink-500/70 pt-3 text-center text-xs font-semibold uppercase tracking-[0.3em] text-ink-400">
-=======
-            <div className="mx-auto mb-8 max-w-2xl rounded-t-[50%] border-t-4 border-brand-300/70 pt-3 text-center text-xs font-semibold uppercase tracking-[0.3em] text-ink-400">
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
               Stage / Screen
             </div>
             <div className="overflow-x-auto pb-2">
@@ -112,13 +104,8 @@ export default function SeatSelectionPage() {
                               taken
                                 ? 'cursor-not-allowed border-ink-200 bg-ink-100 text-ink-400 dark:border-ink-700 dark:bg-ink-700 dark:text-ink-500'
                                 : selected
-<<<<<<< HEAD
                                   ? 'border-brand-500 bg-ink-500 text-ink-950 shadow-btn'
                                   : 'border-ink-300 bg-ink-100 text-ink-800 hover:border-brand-500 hover:bg-ink-200 dark:border-ink-600 dark:bg-ink-800 dark:text-ink-100 dark:hover:border-brand-400'
-=======
-                                  ? 'border-brand-500 bg-brand-400 text-ink-950 shadow-btn'
-                                  : 'border-brand-200 bg-brand-50 text-brand-800 hover:border-brand-500 hover:bg-brand-200 dark:border-ink-600 dark:bg-ink-800 dark:text-ink-100 dark:hover:border-brand-400'
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                             }`}
                           >
                             {column}
@@ -132,24 +119,15 @@ export default function SeatSelectionPage() {
               </div>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-5 border-t border-ink-200 pt-4 text-xs text-ink-500 dark:border-ink-700 dark:text-ink-300">
-<<<<<<< HEAD
               <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm border border-ink-300 bg-ink-100 dark:border-ink-600 dark:bg-ink-800" />Available</span>
               <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-ink-500" />Selected</span>
-=======
-              <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm border border-brand-200 bg-brand-50 dark:border-ink-600 dark:bg-ink-800" />Available</span>
-              <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-brand-400" />Selected</span>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
               <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-ink-200 dark:bg-ink-700" />Taken</span>
             </div>
           </section>
 
           <aside className="card space-y-5 lg:sticky lg:top-24">
             <div>
-<<<<<<< HEAD
               <p className="eyebrow text-ink-700 dark:text-ink-300">Your selection</p>
-=======
-              <p className="eyebrow text-brand-600 dark:text-brand-300">Your selection</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
               <p className="mt-2 text-sm text-ink-500 dark:text-ink-300">
                 {event.seatsAvailable} seats currently available
               </p>
@@ -169,11 +147,7 @@ export default function SeatSelectionPage() {
               This is a simulated seat map. Your choice is held only in this demo app; check the official listing for venue availability.
             </p>
             {event.externalUrl ? (
-<<<<<<< HEAD
               <a className="block text-center text-xs font-semibold text-ink-800 underline" href={event.externalUrl} target="_blank" rel="noreferrer">
-=======
-              <a className="block text-center text-xs font-semibold text-brand-700 underline" href={event.externalUrl} target="_blank" rel="noreferrer">
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                 Open official Ticketmaster listing
               </a>
             ) : null}

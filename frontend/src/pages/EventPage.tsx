@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import EventCard from '../components/EventCard';
-<<<<<<< HEAD
 import CinemaIconography from '../components/CinemaIconography';
-=======
-import LiveVideoBackdrop from '../components/LiveVideoBackdrop';
-import TicketMascots from '../components/TicketMascots';
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
 import { api, type Event } from '../lib/api';
 import { useBookingGate } from '../lib/bookingGate';
 import { formatDateTime, formatPrice } from '../lib/format';
@@ -41,7 +36,6 @@ export default function EventPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <Link to="/events" className="btn-ghost">← All events</Link>
-<<<<<<< HEAD
       <section className="cinema-hero relative isolate overflow-hidden rounded-2xl border border-white/15 bg-ink-950 px-5 py-4 text-white shadow-card sm:flex sm:items-center sm:justify-between sm:px-7">
         <div aria-hidden="true" className="cinema-hero-beam pointer-events-none absolute inset-0" />
         <svg aria-hidden="true" className="cinema-filmstrip pointer-events-none absolute inset-x-0 bottom-0 hidden h-12 w-full md:block" viewBox="0 0 900 80" preserveAspectRatio="xMidYMax slice"><path d="M0 17h900v50H0zM0 30h900M0 54h900" fill="none" stroke="currentColor" strokeWidth="2"/>{Array.from({length:15},(_,i)=><rect key={i} x={i*62+8} y="22" width="48" height="40" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5"/>)}</svg>
@@ -50,24 +44,6 @@ export default function EventPage() {
           <p className="mt-1 font-display text-xl tracking-tight sm:text-2xl">Your seat is waiting.</p>
         </div>
         <CinemaIconography className="relative z-10 mx-auto my-2 w-full max-w-[24rem] sm:mx-0" />
-=======
-      <section className="relative isolate overflow-hidden rounded-2xl border border-brand-500/15 bg-ink-950 px-5 py-4 text-white shadow-card sm:flex sm:items-center sm:justify-between sm:px-7">
-        <LiveVideoBackdrop className="z-0" />
-        <div aria-hidden="true" className="stage-glow pointer-events-none absolute inset-0" />
-        <div className="relative z-10">
-          <p className="eyebrow text-brand-300">A little anticipation</p>
-          <p className="mt-1 font-display text-xl tracking-tight sm:text-2xl">Your seat is waiting.</p>
-          <a
-            href="https://commons.wikimedia.org/wiki/File:Traditional_Music_in_the_Plaza_San_Francisco,_Quito.webm"
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2 inline-block text-[9px] text-white/60 underline decoration-white/25 underline-offset-2 hover:text-white"
-          >
-            Footage: Angela Drake · CC BY 3.0
-          </a>
-        </div>
-        <TicketMascots className="relative z-10 mx-auto -my-3 w-full max-w-[19rem] sm:mx-0" />
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
       </section>
 
       {error ? <p role="alert" className="card">{error}</p> : event ? (
@@ -84,11 +60,7 @@ export default function EventPage() {
                   onClick={() => setActiveTab(tab)}
                   className={`whitespace-nowrap border-b-2 px-5 py-4 text-sm font-semibold transition ${
                     activeTab === tab
-<<<<<<< HEAD
                       ? 'border-brand-500 text-ink-800 dark:text-ink-300'
-=======
-                      ? 'border-brand-500 text-brand-700 dark:text-brand-300'
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                       : 'border-transparent text-ink-500 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white'
                   }`}
                 >
@@ -100,21 +72,13 @@ export default function EventPage() {
               {activeTab === 'Overview' ? (
                 <>
                   <div>
-<<<<<<< HEAD
                     <p className="eyebrow text-ink-700 dark:text-ink-300">About this event</p>
-=======
-                    <p className="eyebrow text-brand-600 dark:text-brand-300">About this event</p>
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                     <h2 className="mt-2 font-display text-2xl">{event.name}</h2>
                     <p className="mt-2 text-sm leading-6 text-ink-500 dark:text-ink-300">
                       {event.description || `An upcoming ${event.category} experience at ${event.venue}. Booking in this app is a demo.`}
                     </p>
                     {event.externalUrl ? (
-<<<<<<< HEAD
                       <a className="mt-3 inline-block text-sm font-semibold text-ink-800 underline" href={event.externalUrl} target="_blank" rel="noreferrer">
-=======
-                      <a className="mt-3 inline-block text-sm font-semibold text-brand-700 underline" href={event.externalUrl} target="_blank" rel="noreferrer">
->>>>>>> 8a71d5a277610e33a489937a4aaf5106d8fa51d3
                         View official Ticketmaster listing
                       </a>
                     ) : null}

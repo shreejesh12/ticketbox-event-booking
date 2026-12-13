@@ -1,0 +1,138 @@
+[
+  {
+    "id": 693134,
+    "title": "Dune: Part Two",
+    "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+    "posterLocal": "/movies/dune-part-two.jpg",
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "language": "English",
+    "runtime": 167,
+    "rating": 8.1,
+    "releaseDate": "2024-03-01",
+    "externalUrl": "https://www.themoviedb.org/movie/693134-dune-part-two",
+    "certification": "PG-13",
+    "backdropLocal": "/movies/dune-part-two-backdrop.jpg"
+  },
+  {
+    "id": 414906,
+    "title": "The Batman",
+    "overview": "In his second year of fighting crime, Batman uncovers corruption in Gotham City that connects to his own family while facing a serial killer known as the Riddler.",
+    "posterLocal": "/movies/the-batman.jpg",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "language": "English",
+    "runtime": 177,
+    "rating": 7.7,
+    "releaseDate": "2022-03-04",
+    "externalUrl": "https://www.themoviedb.org/movie/414906-the-batman",
+    "certification": "PG-13"
+  },
+  {
+    "id": 157336,
+    "title": "Interstellar",
+    "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+    "posterLocal": "/movies/interstellar.jpg",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "language": "English",
+    "runtime": 169,
+    "rating": 8.4,
+    "releaseDate": "2014-11-04",
+    "externalUrl": "https://www.themoviedb.org/movie/157336-interstellar",
+    "certification": "PG-13"
+  },
+  {
+    "id": 27205,
+    "title": "Inception",
+    "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets is offered a chance to regain his old life as payment for a task considered to be impossible: \"inception\", the implantation of another person's idea into a target's subconscious.",
+    "posterLocal": "/movies/inception.jpg",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Crime"
+    ],
+    "language": "English",
+    "runtime": 148,
+    "rating": 8.4,
+    "releaseDate": "2010-07-16",
+    "externalUrl": "https://www.themoviedb.org/movie/27205-inception",
+    "certification": "PG-13"
+  },
+  {
+    "id": 569094,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "overview": "After reuniting with Gwen Stacy, Brooklyn\u2019s full-time, friendly neighborhood Spider-Man is catapulted across the Multiverse, where he encounters the Spider Society, a team of Spider-People charged with protecting the Multiverse's very existence. But when the heroes clash on how to handle a new threat, Miles finds himself pitted against the other Spiders and must set out on his own to save those he loves most.",
+    "posterLocal": "/movies/spider-man-across-the-spider-verse.jpg",
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "language": "English",
+    "runtime": 140,
+    "rating": 8.3,
+    "releaseDate": "2023-06-02",
+    "externalUrl": "https://www.themoviedb.org/movie/569094-spider-man-across-the-spider-verse",
+    "certification": "PG"
+  },
+  {
+    "id": 155,
+    "title": "The Dark Knight",
+    "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal organizations that plague the streets. The partnership proves to be effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker.",
+    "posterLocal": "/movies/the-dark-knight.jpg",
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "language": "English",
+    "runtime": 152,
+    "rating": 8.5,
+    "releaseDate": "2008-07-18",
+    "externalUrl": "https://www.themoviedb.org/movie/155-the-dark-knight",
+    "certification": "PG-13"
+  },
+  {
+    "id": 872585,
+    "title": "Oppenheimer",
+    "overview": "The story of J. Robert Oppenheimer's role in the development of the atomic bomb during World War II.",
+    "posterLocal": "/movies/oppenheimer.jpg",
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "language": "English",
+    "runtime": 181,
+    "rating": 8.1,
+    "releaseDate": "2023-07-21",
+    "externalUrl": "https://www.themoviedb.org/movie/872585-oppenheimer",
+    "certification": "R"
+  },
+  {
+    "id": 361743,
+    "title": "Top Gun: Maverick",
+    "overview": "After more than thirty years of service as one of the Navy\u2019s top aviators, and dodging the advancement in rank that would ground him, Pete \u201cMaverick\u201d Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen.",
+    "posterLocal": "/movies/top-gun-maverick.jpg",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "language": "English",
+    "runtime": 131,
+    "rating": 8.2,
+    "releaseDate": "2022-05-27",
+    "externalUrl": "https://www.themoviedb.org/movie/361743-top-gun-maverick",
+    "certification": "PG-13"
+  }
+]

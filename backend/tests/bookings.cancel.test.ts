@@ -29,6 +29,29 @@ describe('POST /api/bookings/:id/cancel', () => {
     expect(after.body.event.seatsAvailable).toBe(10);
   });
 
+  it('releases assigned seats so another customer can book them', async () => {
+    const user = await registerUser();
+    const event = await createEventOrFail(adminToken, { seatsAvailable: 10 });
+    const booking = (
+      await api()
+        .post(`/api/events/${event.id}/book`)
+        .set(...auth(user.token))
+        .send({ tickets: 1, seats: ['A1'] })
+        .expect(201)
+    ).body.booking;
+
+    await cancel(booking.id, user.token).expect(200);
+    const unavailable = await api().get(`/api/events/${event.id}/seats`).expect(200);
+    expect(unavailable.body.seats).toEqual([]);
+
+    const replacement = await registerUser();
+    await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(replacement.token))
+      .send({ tickets: 1, seats: ['A1'] })
+      .expect(201);
+  });
+
   it('refuses a user who did not make the booking', async () => {
     const owner = await registerUser();
     const other = await registerUser();

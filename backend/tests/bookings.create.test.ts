@@ -44,6 +44,85 @@ describe('POST /api/events/:id/book', () => {
     expect(new Date(booking.bookedAt).toString()).not.toBe('Invalid Date');
   });
 
+  it('stores the selected demo payment option and rejects real or unknown methods', async () => {
+    const event = await createEventOrFail(adminToken, { seatsAvailable: 4 });
+
+    const response = await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 1, paymentMethod: 'demo_upi' })
+      .expect(201);
+    expect(response.body.booking.paymentMethod).toBe('demo_upi');
+
+    await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 1, paymentMethod: 'card' })
+      .expect(400);
+  });
+
+  it('rejects assigned seats for sports and other quantity-based events', async () => {
+    const event = await createEventOrFail(adminToken, { category: 'sports', seatsAvailable: 4 });
+
+    const response = await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 1, seats: ['A1'] })
+      .expect(400);
+
+    expect(response.body.error).toMatch(/ticket quantities/i);
+  });
+
+  it('reserves the chosen seats and returns them with the booking', async () => {
+    const event = await createEventOrFail(adminToken, { seatsAvailable: 10 });
+
+    const response = await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 2, seats: ['A1', 'B2'] })
+      .expect(201);
+
+    expect(response.body.booking.seats).toEqual(['A1', 'B2']);
+    const unavailable = await api().get(`/api/events/${event.id}/seats`).expect(200);
+    expect(unavailable.body.seats).toEqual(['A1', 'B2']);
+  });
+
+  it('rejects duplicate or malformed seat selections without booking', async () => {
+    const event = await createEventOrFail(adminToken, { seatsAvailable: 10 });
+
+    await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 2, seats: ['A1', 'A1'] })
+      .expect(400);
+    await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 1, seats: ['Z99'] })
+      .expect(400);
+
+    const after = await api().get(`/api/events/${event.id}`).expect(200);
+    expect(after.body.event.seatsAvailable).toBe(10);
+  });
+
+  it('does not let another booking claim a seat already taken', async () => {
+    const event = await createEventOrFail(adminToken, { seatsAvailable: 10 });
+    const other = await registerUser();
+
+    await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(userToken))
+      .send({ tickets: 1, seats: ['A1'] })
+      .expect(201);
+    const response = await api()
+      .post(`/api/events/${event.id}/book`)
+      .set(...auth(other.token))
+      .send({ tickets: 1, seats: ['A1'] })
+      .expect(400);
+
+    expect(response.body.error).toMatch(/no longer available/i);
+  });
+
   it('rejects more tickets than are available and leaves the seats alone', async () => {
     const event = await createEventOrFail(adminToken, { seatsAvailable: 3 });
 

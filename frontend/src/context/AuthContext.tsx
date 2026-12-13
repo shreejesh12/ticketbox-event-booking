@@ -4,8 +4,10 @@ import { api, getToken, setToken, type User } from '../lib/api';
 interface AuthState {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<User>;
+  login: (email: string, password: string, remember?: boolean) => Promise<User>;
   register: (name: string, email: string, password: string) => Promise<User>;
+  oauthLogin: (provider: 'google' | 'microsoft', credential: string) => Promise<User>;
+  updateProfile: (input: { name: string; phone: string }) => Promise<User>;
   logout: () => void;
 }
 
@@ -45,9 +47,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string, remember = true) => {
     const response = await api.login({ email, password });
-    setToken(response.token);
+    setToken(response.token, remember);
     setUser(response.user);
     return response.user;
   }, []);
@@ -59,14 +61,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return response.user;
   }, []);
 
+  const oauthLogin = useCallback(async (provider: 'google' | 'microsoft', credential: string) => {
+    const response = provider === 'google'
+      ? await api.googleSignIn(credential)
+      : await api.microsoftSignIn(credential);
+    setToken(response.token);
+    setUser(response.user);
+    return response.user;
+  }, []);
+
   const logout = useCallback(() => {
     setToken(null);
     setUser(null);
   }, []);
 
+  const updateProfile = useCallback(async (input: { name: string; phone: string }) => {
+    const response = await api.updateProfile(input);
+    setUser(response.user);
+    return response.user;
+  }, []);
+
   const value = useMemo<AuthState>(
-    () => ({ user, loading, login, register, logout }),
-    [user, loading, login, register, logout],
+    () => ({ user, loading, login, register, oauthLogin, updateProfile, logout }),
+    [user, loading, login, register, oauthLogin, updateProfile, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

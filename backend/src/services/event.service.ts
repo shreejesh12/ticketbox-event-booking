@@ -12,6 +12,11 @@ interface EventRow {
   price: number;
   seats_available: number;
   created_at: string;
+  source: string;
+  image_url: string | null;
+  external_url: string | null;
+  description: string;
+  movie_id: number | null;
 }
 
 export interface EventInput {
@@ -22,6 +27,7 @@ export interface EventInput {
   startsAt?: unknown;
   price?: unknown;
   seatsAvailable?: unknown;
+  movieId?: unknown;
 }
 
 export interface EventFilters {
@@ -47,6 +53,11 @@ export function toEvent(row: EventRow): EventRecord {
     price: row.price,
     seatsAvailable: row.seats_available,
     createdAt: row.created_at,
+    source: row.source,
+    imageUrl: row.image_url,
+    externalUrl: row.external_url,
+    description: row.description,
+    movieId: row.movie_id,
   };
 }
 
@@ -96,6 +107,14 @@ function codeExists(eventCode: string, exceptId?: number): boolean {
   return Boolean(row);
 }
 
+function parseMovieId(value: unknown): number {
+  const parsed = typeof value === 'number' ? value : Number(value);
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw badRequest('TMDb movie ID must be a positive whole number');
+  }
+  return parsed;
+}
+
 const visibleEvent = 'NOT EXISTS (SELECT 1 FROM removed_events WHERE event_id = events.id)';
 
 export function findEventRow(id: number, includeRemoved = false): EventRow | undefined {
@@ -126,6 +145,9 @@ export function createEvent(input: EventInput): EventRecord {
   }
   const price = parseMoney(input.price, 'Price');
   const seatsAvailable = parseSeats(input.seatsAvailable, 'Seats available');
+  const movieId = input.movieId === undefined || input.movieId === null || input.movieId === ''
+    ? null
+    : parseMovieId(input.movieId);
 
   if (codeExists(eventCode)) {
     throw conflict(`An event with the code ${eventCode} already exists`);
@@ -133,10 +155,10 @@ export function createEvent(input: EventInput): EventRecord {
 
   const result = db
     .prepare(
-      `INSERT INTO events (event_code, name, venue, category, starts_at, price, seats_available, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO events (event_code, name, venue, category, starts_at, price, seats_available, created_at, movie_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-    .run(eventCode, name, venue, category, startsAt, price, seatsAvailable, new Date().toISOString());
+    .run(eventCode, name, venue, category, startsAt, price, seatsAvailable, new Date().toISOString(), movieId);
 
   return getEvent(Number(result.lastInsertRowid));
 }
@@ -159,6 +181,11 @@ export function updateEvent(id: number, input: EventInput): EventRecord {
   const seatsAvailable = input.seatsAvailable === undefined
     ? existing.seats_available
     : parseSeats(input.seatsAvailable, 'Seats available');
+  const movieId = input.movieId === undefined
+    ? existing.movie_id
+    : input.movieId === null || input.movieId === ''
+      ? null
+      : parseMovieId(input.movieId);
 
   if (codeExists(eventCode, id)) {
     throw conflict(`An event with the code ${eventCode} already exists`);
@@ -166,9 +193,9 @@ export function updateEvent(id: number, input: EventInput): EventRecord {
 
   db.prepare(
     `UPDATE events
-        SET event_code = ?, name = ?, venue = ?, category = ?, starts_at = ?, price = ?, seats_available = ?
+        SET event_code = ?, name = ?, venue = ?, category = ?, starts_at = ?, price = ?, seats_available = ?, movie_id = ?
       WHERE id = ?`,
-  ).run(eventCode, name, venue, category, startsAt, price, seatsAvailable, id);
+  ).run(eventCode, name, venue, category, startsAt, price, seatsAvailable, movieId, id);
 
   return getEvent(id);
 }

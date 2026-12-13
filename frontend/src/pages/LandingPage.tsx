@@ -12,7 +12,7 @@ export default function LandingPage() {
         <div aria-hidden="true" className="stage-glow pointer-events-none absolute inset-0" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="stage-beam absolute -top-32 left-[18%] h-[42rem] w-40 bg-gradient-to-b from-brand-300/20 to-transparent [clip-path:polygon(35%_0,65%_0,100%_100%,0_100%)]" />
-          <div className="stage-beam absolute -top-40 right-[20%] h-[46rem] w-52 bg-gradient-to-b from-[#d58d58]/20 to-transparent [clip-path:polygon(35%_0,65%_0,100%_100%,0_100%)] [animation-delay:-3s]" />
+          <div className="stage-beam absolute -top-40 right-[20%] h-[46rem] w-52 bg-gradient-to-b from-brand-300/25 to-transparent [clip-path:polygon(35%_0,65%_0,100%_100%,0_100%)] [animation-delay:-3s]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,transparent_12%,rgba(10,13,10,.72)_90%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />
         </div>

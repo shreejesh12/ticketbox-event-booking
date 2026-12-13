@@ -4,6 +4,7 @@ import AuthShell from '../components/AuthShell';
 import Field from '../components/Field';
 import { useAuth } from '../context/AuthContext';
 import { authReturnTo } from '../lib/bookingGate';
+import SocialSignIn from '../components/SocialSignIn';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -32,12 +33,13 @@ export default function RegisterPage() {
 
   return (
     <AuthShell
-      eyebrow="TicketBox"
+      eyebrow="YOUR NEXT EXPERIENCE"
       headline="Make an account, keep your seats."
-      blurb="One account for every booking, every ticket and every cancellation."
+      blurb="One account for every booking, ticket and cancellation. Browse the catalogue before creating an account."
     >
-      <h1 className="font-display text-[1.35rem] tracking-tight">Create your account</h1>
-      <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">It takes a minute, then you can book.</p>
+      <p className="eyebrow font-mono text-brand-700">JOIN TICKETBOX</p>
+      <h2 className="mt-1 font-sans text-2xl font-semibold tracking-tight">Create your account</h2>
+      <p className="mt-1 text-sm text-ink-500">It takes a minute, then you can book.</p>
 
       <form className="mt-6 space-y-4" onSubmit={onSubmit}>
         <Field label="Full name">
@@ -84,9 +86,11 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <p className="mt-4 text-sm text-ink-500 dark:text-ink-300">
+      <SocialSignIn />
+
+      <p className="mt-4 text-center text-sm text-ink-500">
         Already have an account?{' '}
-        <Link to="/login" state={{ from }} className="font-semibold text-brand-600 underline-offset-2 hover:underline dark:text-brand-300">
+        <Link to="/login" state={{ from }} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
           Sign in
         </Link>
       </p>

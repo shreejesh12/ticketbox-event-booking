@@ -8,7 +8,15 @@ import EventPage from './pages/EventPage';
 import EventsPage from './pages/EventsPage';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
+import MovieDetailPage from './pages/MovieDetailPage';
+import EventCollectionPage from './pages/EventCollectionPage';
 import MyBookingsPage from './pages/MyBookingsPage';
+import ProfilePage from './pages/ProfilePage';
+import SeatSelectionPage from './pages/SeatSelectionPage';
+import TicketSelectionPage from './pages/TicketSelectionPage';
+import CheckoutPage from './pages/CheckoutPage';
+import BookingConfirmationPage from './pages/BookingConfirmationPage';
+import AccountPage from './pages/AccountPage';
 import RegisterPage from './pages/RegisterPage';
 
 function AdminRoute() {
@@ -36,6 +44,9 @@ export default function App() {
           <Route index element={<LandingPage />} />
           <Route path="/events" element={<EventsPage />} />
           <Route path="/events/:id" element={<EventPage />} />
+          <Route path="/movies" element={<EventCollectionPage mode="movies" />} />
+          <Route path="/movies/:id" element={<MovieDetailPage />} />
+          <Route path="/shows" element={<EventCollectionPage mode="shows" />} />
           <Route
             path="/bookings"
             element={
@@ -44,11 +55,59 @@ export default function App() {
               </RequireAuth>
             }
           />
+          <Route
+            path="/bookings/:id"
+            element={
+              <RequireAuth>
+                <BookingConfirmationPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <RequireAuth>
+                <ProfilePage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/book/:eventId/seats"
+            element={
+              <RequireAuth>
+                <SeatSelectionPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/book/:eventId/tickets"
+            element={
+              <RequireAuth>
+                <TicketSelectionPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/book/:eventId/checkout"
+            element={
+              <RequireAuth>
+                <CheckoutPage />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/account/:section"
+            element={
+              <RequireAuth>
+                <AccountPage />
+              </RequireAuth>
+            }
+          />
           <Route path="/admin" element={<RequireAuth><AdminRoute /></RequireAuth>} />
-          <Route path="/register" element={<RegisterPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Routes>
     </ToastProvider>
   );

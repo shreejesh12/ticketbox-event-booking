@@ -3,6 +3,7 @@ import CategoryBadge from './CategoryBadge';
 import EventArtwork from './EventArtwork';
 import { formatDay, formatPrice, formatTime, formatWeekday, hasStarted } from '../lib/format';
 import type { Event } from '../lib/api';
+import { usesSeatSelection } from '../lib/bookingModes';
 
 interface EventCardProps {
   event: Event;
@@ -15,25 +16,27 @@ export default function EventCard({ event, detail = false, isAuthenticated = fal
   const soldOut = event.seatsAvailable === 0;
   const started = hasStarted(event.startsAt);
   const disabled = soldOut || started;
-  const eventLink = `/events/${event.id}`;
+  const eventLink = event.category === 'movie' && event.movieId
+    ? `/movies/${event.movieId}`
+    : `/events/${event.id}`;
 
   return (
     <article
       className={`ticket-frame group overflow-hidden rounded-2xl transition duration-300 ${
-        detail ? 'sm:grid sm:grid-cols-[minmax(0,1fr)_17rem]' : 'flex flex-col hover:-translate-y-1 hover:shadow-lift'
+        detail ? 'sm:grid sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]' : 'flex flex-col hover:-translate-y-1 hover:shadow-lift'
       }`}
     >
-      <div className={detail ? 'sm:col-span-2' : ''}>
+      <div className={detail ? 'sm:row-span-2' : ''}>
         {detail ? (
-          <EventArtwork category={event.category} title={event.name} className="h-64 sm:h-[23rem]" />
+          <EventArtwork category={event.category} title={event.name} imageUrl={event.imageUrl} className="h-64 sm:h-full sm:min-h-[30rem]" />
         ) : (
           <Link to={eventLink} className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand-300">
-            <EventArtwork category={event.category} title={event.name} className="aspect-[16/10] w-full" />
+            <EventArtwork category={event.category} title={event.name} imageUrl={event.imageUrl} className="aspect-[16/10] w-full" />
           </Link>
         )}
       </div>
 
-      <div className={`flex items-start gap-4 p-5 ${detail ? 'sm:p-8' : ''}`}>
+      <div className={`flex items-start gap-4 p-5 ${detail ? 'sm:col-start-2 sm:p-7 sm:pb-5' : ''}`}>
         <div className="flex w-14 shrink-0 flex-col items-center rounded-xl bg-brand-100 px-2 py-2.5 text-brand-800 ring-1 ring-brand-700/15 dark:bg-brand-500/15 dark:text-brand-200 dark:ring-brand-300/20">
           <span className="text-[10px] font-semibold uppercase tracking-[0.14em] opacity-80">{formatWeekday(event.startsAt)}</span>
           <span className="font-display text-[1.3rem] leading-tight">{formatDay(event.startsAt)}</span>
@@ -41,9 +44,9 @@ export default function EventCard({ event, detail = false, isAuthenticated = fal
 
         <div className="min-w-0 flex-1">
           {detail ? (
-            <h1 className="font-display text-[1.8rem] leading-tight tracking-tight sm:text-4xl">{event.name}</h1>
+            <h1 className="font-sans text-[1.75rem] font-semibold leading-tight tracking-tight sm:text-3xl">{event.name}</h1>
           ) : (
-            <h3 className="font-display text-[1.2rem] font-semibold leading-tight tracking-tight">
+            <h3 className="font-sans text-[1.05rem] font-semibold leading-tight tracking-tight">
               <Link to={eventLink} className="underline-offset-4 hover:text-brand-500 hover:underline dark:hover:text-brand-300" title={event.name}>
                 {event.name}
               </Link>
@@ -63,14 +66,19 @@ export default function EventCard({ event, detail = false, isAuthenticated = fal
 
       <div
         className={`ticket-perforation flex items-center justify-between gap-3 bg-ink-100/40 p-5 dark:bg-ink-900/50 ${
-          detail ? 'ticket-perforation-side sm:flex-col sm:items-start sm:justify-center sm:p-7' : 'mt-auto'
+          detail ? 'ticket-perforation-side sm:col-start-2 sm:row-start-2 sm:flex-col sm:items-start sm:justify-center sm:p-7' : 'mt-auto'
         }`}
       >
         <div className="min-w-0">
           <p className="font-display text-[1.35rem] leading-none tracking-tight">{formatPrice(event.price)}</p>
           <p className={`mt-2 text-xs ${soldOut ? 'font-medium text-danger-500 dark:text-danger-300' : 'text-ink-500 dark:text-ink-300'}`}>
-            {soldOut ? 'Sold out' : `${event.seatsAvailable} seats left`}
+            {soldOut ? 'Sold out' : event.source === 'ticketmaster' ? 'Demo inventory' : `${event.seatsAvailable} ${usesSeatSelection(event.category) ? 'seats' : 'tickets'} left`}
           </p>
+          {event.externalUrl ? (
+            <a className="mt-1 block text-[11px] font-medium text-brand-700 underline" href={event.externalUrl} target="_blank" rel="noreferrer" onClick={(click) => click.stopPropagation()}>
+              Official listing
+            </a>
+          ) : null}
         </div>
         <button
           type="button"
@@ -82,7 +90,7 @@ export default function EventCard({ event, detail = false, isAuthenticated = fal
               : 'btn-primary'
           }
         >
-          {started ? 'Started' : soldOut ? 'Sold out' : isAuthenticated ? 'Book tickets' : 'Sign in to book'}
+          {started ? 'Started' : soldOut ? 'Sold out' : isAuthenticated ? (usesSeatSelection(event.category) ? 'Choose seats' : 'Select tickets') : 'Sign in to book'}
           {disabled ? null : (
             <svg
               viewBox="0 0 16 16"

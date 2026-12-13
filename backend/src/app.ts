@@ -3,6 +3,7 @@ import express, { NextFunction, Request, Response } from 'express';
 import { ApiError } from './errors';
 import authRouter from './routes/auth';
 import bookingsRouter from './routes/bookings';
+import catalogueRouter from './routes/catalogue';
 import eventsRouter from './routes/events';
 import healthRouter from './routes/health';
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/catalogue', catalogueRouter);
 app.use('/api/events', eventsRouter);
 app.use('/api/bookings', bookingsRouter);
 

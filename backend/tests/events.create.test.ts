@@ -91,6 +91,19 @@ describe('POST /api/events', () => {
     const response = await createEvent(admin.token, { startsAt: futureIso(1) });
     expect(response.status).toBe(201);
   });
+
+  it('links a real movie screening to its TMDb movie ID', async () => {
+    const admin = await registerAdmin();
+    const createdResponse = await createEvent(admin.token, { category: 'movie' });
+    const screeningId = createdResponse.body.event.id as number;
+
+    const updateResponse = await api()
+      .put(`/api/events/${screeningId}`)
+      .set(...auth(admin.token))
+      .send({ movieId: 603 })
+      .expect(200);
+    expect(updateResponse.body.event.movieId).toBe(603);
+  });
   it('rejects creation in the past with a clear error', async () => {
     const admin = await registerAdmin();
     await api().post('/api/events').set(...auth(admin.token)).send(eventPayload({ startsAt: pastIso(1) }))

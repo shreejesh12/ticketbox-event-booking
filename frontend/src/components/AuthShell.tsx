@@ -1,36 +1,112 @@
 import type { ReactNode } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import TicketMascots from './TicketMascots';
+import ThemeToggle from './ThemeToggle';
+import LiveVideoBackdrop from './LiveVideoBackdrop';
 
-type AuthShellProps = { children: ReactNode } & (
-  | { fullBleed: true; eyebrow?: never; headline?: never; blurb?: never; highlights?: never }
-  | { fullBleed?: false; eyebrow: string; headline: string; blurb: string; highlights?: string[] }
-);
+interface AuthShellProps {
+  children: ReactNode;
+  eyebrow?: string;
+  headline?: string;
+  blurb?: string;
+  highlights?: string[];
+}
 
-export default function AuthShell({ fullBleed, eyebrow, headline, blurb, highlights = [], children }: AuthShellProps) {
+export default function AuthShell({
+  children,
+  eyebrow = 'TicketBox · live experiences',
+  headline = 'Good nights start here.',
+  blurb = 'Find the movie, match, show or event you want to remember. Browse first; sign in only when you are ready to book.',
+  highlights = ['Real event and movie listings', 'Seat maps for seated experiences', 'Demo checkout only — no real payment'],
+}: AuthShellProps) {
+  const isRegister = useLocation().pathname === '/register';
+
   return (
-    <section className={fullBleed ? 'auth-paper grid min-h-screen min-h-[100dvh] place-items-center px-4 py-6 sm:py-10' : 'mx-auto w-full max-w-3xl'}>
-      <div className="ticket-frame grid w-full max-w-[46rem] overflow-hidden rounded-2xl motion-safe:animate-rise-in sm:grid-cols-[12rem_minmax(0,1fr)]">
-        <div className="relative isolate overflow-hidden bg-gradient-to-br from-brand-500 via-brand-700 to-ink-950 px-6 py-5 text-white sm:p-7">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 z-0 h-48 w-48 rounded-full border border-white/15" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-5 -top-11 z-0 h-32 w-32 rounded-full border border-white/10" />
-          <div className="relative z-10">
-            <p className="font-mono text-[10px] uppercase tracking-[0.23em] text-brand-100">TicketBox · live experiences</p>
-            <p className="mt-2 font-display text-3xl tracking-tight sm:mt-5 sm:text-[2.15rem]">Make room for a good night.</p>
+    <div className="auth-paper min-h-screen min-h-[100dvh] text-ink-900">
+      <header className="relative z-30 border-b border-white/10 bg-ink-950 text-white shadow-card">
+        <div className="mx-auto flex max-w-screen-2xl flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap sm:px-7 lg:px-10">
+          <Link to="/" className="group flex items-center gap-2.5">
+            <span className="brand-ticket grid h-10 w-10 place-items-center bg-brand-500 font-display text-sm font-bold text-white shadow-btn transition group-hover:-translate-y-px">TB</span>
+            <span>
+              <span className="block font-display text-xl font-semibold leading-none">TicketBox</span>
+              <span className="mt-1 block font-mono text-[9px] tracking-[0.18em] text-white/45">LIVE A LITTLE</span>
+            </span>
+          </Link>
+          <nav aria-label="Main navigation" className="order-3 flex w-full items-center gap-1 overflow-x-auto sm:order-none sm:ml-8 sm:w-auto sm:flex-1">
+            {[
+              ['Home', '/'],
+              ['Movies', '/movies'],
+              ['Shows', '/shows'],
+              ['Events', '/events'],
+            ].map(([label, to]) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className={({ isActive }) => `whitespace-nowrap rounded-full px-3 py-2 text-sm transition ${
+                  isActive ? 'bg-white/15 text-white' : 'text-white/65 hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <Link to={isRegister ? '/login' : '/register'} className="btn-primary whitespace-nowrap px-4 py-2 text-sm">
+              {isRegister ? 'Sign in' : 'Create account'}
+            </Link>
           </div>
-          {fullBleed ? (
-            <TicketMascots className="relative z-10 mx-auto -mb-3 mt-2 w-full max-w-[15rem] sm:mb-0 sm:mt-4" />
-          ) : null}
-          {!fullBleed ? <>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-widest">{eyebrow}</p>
-            <p className="mt-1 font-display text-xl leading-tight">{headline}</p>
-            <p className="mt-2 text-sm">{blurb}</p>
-            {highlights.length > 0 ? <ul className="mt-3 list-inside list-disc text-xs">{highlights.map((item) => <li key={item}>{item}</li>)}</ul> : null}
-          </> : null}
         </div>
-        <div className="auth-card ticket-perforation ticket-perforation-side min-w-0 px-6 py-5 sm:p-8">
-          {children}
+      </header>
+
+      <main className="mx-auto flex min-h-[calc(100dvh-72px)] w-full max-w-screen-2xl items-center px-4 py-8 sm:px-7 lg:px-10 lg:py-12">
+        <div className="auth-frame grid w-full overflow-hidden rounded-[1.75rem] bg-[#fffdf8] shadow-lift ring-1 ring-ink-200/80 lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.08fr)_minmax(24rem,0.92fr)]">
+          <section className="auth-video-panel relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden bg-ink-950 p-6 text-white sm:min-h-[30rem] sm:p-9 lg:min-h-[40rem]">
+            <LiveVideoBackdrop />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-900/70 to-ink-900/15" />
+            <div className="relative z-10 max-w-xl">
+              <p className="eyebrow text-brand-300">{eyebrow}</p>
+              <h1 className="mt-3 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">{headline}</h1>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-white/75 sm:text-base">{blurb}</p>
+              {highlights.length > 0 ? (
+                <ul className="mt-6 grid gap-2 text-sm text-white/85">
+                  {highlights.map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span aria-hidden="true" className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-400/20 text-brand-200">✓</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+            <p className="relative z-10 mt-7 w-fit text-[10px] text-white/55">
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Traditional_Music_in_the_Plaza_San_Francisco,_Quito.webm"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/25 underline-offset-2 hover:text-white"
+              >
+                Live music in San Francisco Plaza, Quito · Angela Drake
+              </a>
+              {' · '}
+              <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer" className="underline decoration-white/25 underline-offset-2 hover:text-white">
+                CC BY 3.0
+              </a>
+            </p>
+          </section>
+
+          <section className="auth-form-panel relative flex w-full flex-col justify-center bg-[#fffdf8] px-5 pb-8 pt-14 text-ink-900 sm:px-8 sm:pb-10 sm:pt-16 lg:px-11 lg:py-12">
+            <TicketMascots className="pointer-events-none absolute left-1/2 top-1 z-20 w-52 -translate-x-1/2 sm:w-56" />
+            <div className="mx-auto w-full max-w-[30rem] pt-8 lg:pt-10">
+              {children}
+            </div>
+          </section>
         </div>
-      </div>
-    </section>
+      </main>
+      <footer className="px-4 pb-6 text-center text-[11px] text-ink-400">
+        Live event video by Angela Drake, Wikimedia Commons · CC BY 3.0. TicketBox demo checkout never charges money.
+      </footer>
+    </div>
   );
 }

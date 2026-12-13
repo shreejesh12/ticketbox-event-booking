@@ -23,8 +23,8 @@
   .dark body {
     @apply bg-ink-900 text-ink-50;
     background-image:
-      radial-gradient(800px 420px at 92% -12%, rgba(145, 179, 79, 0.12), transparent 65%),
-      radial-gradient(700px 360px at 0% 40%, rgba(84, 133, 72, 0.06), transparent 70%);
+      radial-gradient(900px 460px at 92% -12%, rgba(47, 72, 88, 0.28), transparent 65%),
+      radial-gradient(760px 420px at 0% 40%, rgba(95, 137, 153, 0.12), transparent 70%);
   }
 
   ::selection {
@@ -56,8 +56,8 @@
 
   .stage-glow {
     background:
-      radial-gradient(ellipse at 74% 48%, rgba(166, 194, 97, 0.18), transparent 34%),
-      radial-gradient(ellipse at 22% 110%, rgba(202, 123, 66, 0.16), transparent 40%);
+      radial-gradient(ellipse at 74% 48%, rgba(95, 137, 153, 0.22), transparent 34%),
+      radial-gradient(ellipse at 22% 110%, rgba(47, 72, 88, 0.2), transparent 40%);
   }
 
   .stage-beam {
@@ -124,12 +124,10 @@
   }
 
   .auth-paper {
-    @apply bg-ink-50 dark:bg-ink-900;
-    background-image: radial-gradient(theme('colors.ink.200') 0.65px, transparent 0.65px);
-    background-size: 17px 17px;
-  }
-  .dark .auth-paper {
-    background-image: radial-gradient(theme('colors.ink.700') 0.65px, transparent 0.65px);
+    @apply bg-ink-50 dark:bg-ink-950;
+    background-image:
+      radial-gradient(700px 360px at 10% 12%, rgba(95, 137, 153, 0.14), transparent 72%),
+      radial-gradient(800px 440px at 100% 100%, rgba(47, 72, 88, 0.12), transparent 65%);
   }
 
   .eyebrow {
@@ -145,13 +143,12 @@
   }
 
   .btn {
-    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500/60 disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none;
+    @apply relative inline-flex select-none items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-[-0.01em] transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500/60 focus-visible:ring-4 focus-visible:ring-brand-500/15 disabled:cursor-not-allowed disabled:opacity-55 disabled:shadow-none;
   }
 
-  /* Primary action: rust with a light top edge, it lifts on hover and presses in on click. */
   .btn-primary {
-    @apply btn overflow-hidden bg-brand-600 text-white shadow-btn hover:-translate-y-px hover:bg-brand-500 hover:shadow-btn-hover active:translate-y-0 active:scale-[0.985] active:shadow-btn-press;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 58%);
+    @apply btn overflow-hidden bg-brand-500 text-white shadow-btn hover:-translate-y-px hover:bg-brand-600 hover:shadow-btn-hover active:translate-y-0 active:scale-[0.985] active:shadow-btn-press;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 60%);
   }
 
   .btn-primary::after {
@@ -159,7 +156,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, 0.2) 46%, transparent 58%);
+    background: linear-gradient(105deg, transparent 34%, rgba(255, 255, 255, 0.3) 46%, transparent 58%);
     transform: translateX(-130%);
     transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
@@ -169,37 +166,34 @@
   }
 
   .btn-outline {
-    @apply btn border border-ink-200 bg-white/80 text-ink-700 hover:-translate-y-px hover:border-ink-300 hover:bg-white hover:shadow-card active:translate-y-0 active:scale-[0.985] dark:border-ink-700 dark:bg-ink-800/70 dark:text-ink-100 dark:hover:border-ink-600 dark:hover:bg-ink-700;
+    @apply btn border border-ink-200 bg-white/80 text-ink-700 hover:-translate-y-px hover:border-brand-400 hover:bg-white hover:text-brand-700 hover:shadow-card active:translate-y-0 active:scale-[0.985] dark:border-ink-700 dark:bg-ink-800/70 dark:text-ink-100 dark:hover:border-brand-400 dark:hover:bg-ink-700 dark:hover:text-brand-200;
   }
 
   .btn-ghost {
-    @apply btn text-ink-600 hover:bg-ink-100/80 hover:text-ink-900 active:scale-[0.985] dark:text-ink-200 dark:hover:bg-ink-700/70 dark:hover:text-white;
+    @apply btn text-ink-600 hover:bg-brand-50 hover:text-brand-700 active:scale-[0.985] dark:text-ink-200 dark:hover:bg-brand-900/50 dark:hover:text-brand-200;
   }
 
   .input {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-[inset_0_1px_1px_rgba(37,29,21,0.04)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-ink-700 dark:bg-ink-800/70 dark:text-ink-50 dark:placeholder:text-ink-400 dark:hover:border-ink-600 dark:focus:border-brand-400 dark:focus:ring-brand-400/15;
+    @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm text-ink-900 shadow-[inset_0_1px_1px_rgba(10,16,12,0.05)] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-ink-400 hover:border-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:border-ink-700 dark:bg-ink-800/80 dark:text-ink-50 dark:placeholder:text-ink-400 dark:hover:border-ink-600 dark:focus:border-brand-300 dark:focus:ring-brand-300/15;
   }
 
-  /* Dark sign-in only: the card has to lift off the photograph, and the fields have
-     to read as fields against the card. Scoped to the auth shell so no other surface
-     changes. */
-  .dark .auth-card {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 18px 50px -18px rgba(0, 0, 0, 0.8),
-      0 2px 8px rgba(0, 0, 0, 0.35);
+  .auth-form-panel .input {
+    @apply border-ink-200 bg-[#fffdf8] text-ink-900 placeholder:text-ink-400;
   }
 
-  .dark .auth-card .input {
-    @apply border-ink-600 bg-ink-900/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)];
+  .auth-form-panel label > span,
+  .dark .auth-form-panel label > span {
+    @apply text-ink-600;
   }
 
-  .dark .auth-card .input:hover {
-    @apply border-ink-500;
+  .party-popper {
+    animation: party-pop 680ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
   }
 
-  .dark .auth-card .input:focus {
-    @apply border-brand-400;
+  @keyframes party-pop {
+    0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+    68% { opacity: 1; transform: scale(1.18) rotate(7deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
   }
 
   .chip {
@@ -209,8 +203,27 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage-beam,
-  .ticket-mascot-float {
+  .ticket-mascot-float,
+  .party-popper {
     animation: none;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+
+    #print-ticket,
+    #print-ticket * {
+      visibility: visible;
+    }
+
+    #print-ticket {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      box-shadow: none;
+    }
   }
 
   .motion-video {

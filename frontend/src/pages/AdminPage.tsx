@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import CategoryBadge from '../components/CategoryBadge';
 import Dialog from '../components/Dialog';
+import EventArtwork from '../components/EventArtwork';
 import EventFormDialog from '../components/EventFormDialog';
 import SeatDialog from '../components/SeatDialog';
 import { useToast } from '../components/Toast';
@@ -53,13 +54,15 @@ export default function AdminPage() {
   }
 
   const totalSeats = events.reduce((sum, event) => sum + event.seatsAvailable, 0);
+  const soldOutEvents = events.filter((event) => event.seatsAvailable === 0).length;
+  const venueCount = new Set(events.map((event) => event.venue)).size;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow text-brand-600 dark:text-brand-300">Catalogue</p>
-          <h1 className="mt-1.5 font-display text-[1.75rem] leading-tight tracking-tight">Manage events</h1>
+          <h1 className="mt-1.5 font-sans text-3xl font-semibold leading-tight tracking-tight">Manage events</h1>
           <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">
             {events.length} upcoming event{events.length === 1 ? '' : 's'} · {totalSeats} seats on sale
           </p>
@@ -78,6 +81,21 @@ export default function AdminPage() {
           New event
         </button>
       </div>
+
+      <section aria-label="Event catalogue overview" className="grid gap-4 sm:grid-cols-3">
+        {[
+          { label: 'Upcoming events', value: loading ? '—' : events.length, note: `${venueCount} venues represented` },
+          { label: 'Seats available', value: loading ? '—' : totalSeats, note: 'Across upcoming events' },
+          { label: 'Sold out', value: loading ? '—' : soldOutEvents, note: 'Events with no seats left' },
+        ].map((metric) => (
+          <div key={metric.label} className="surface relative overflow-hidden p-5">
+            <div aria-hidden="true" className="absolute -right-7 -top-8 h-24 w-24 rounded-full bg-brand-400/10 blur-xl" />
+            <p className="relative text-xs font-medium uppercase tracking-[0.12em] text-ink-500 dark:text-ink-300">{metric.label}</p>
+            <p className="relative mt-3 font-sans text-3xl font-semibold tracking-tight text-ink-950 dark:text-white">{metric.value}</p>
+            <p className="relative mt-1 text-xs text-ink-400 dark:text-ink-400">{metric.note}</p>
+          </div>
+        ))}
+      </section>
 
       {error ? (
         <p className="rounded-xl bg-danger-500/10 px-4 py-3 text-sm font-medium text-danger-500 ring-1 ring-danger-500/20 dark:text-danger-300">
@@ -102,7 +120,7 @@ export default function AdminPage() {
             Swipe the table to see actions.
           </p>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Events table">
-          <table className="w-full min-w-[32rem] text-left text-sm">
+          <table className="w-full min-w-[36rem] text-left text-sm">
             <thead className="border-b border-ink-200/70 bg-ink-100/60 text-[11px] uppercase tracking-[0.12em] text-ink-500 dark:border-ink-700/60 dark:bg-ink-900/40 dark:text-ink-300">
               <tr>
                 <th className="px-4 py-3 font-semibold">Event</th>
@@ -119,13 +137,18 @@ export default function AdminPage() {
                   className="align-middle transition-colors duration-150 hover:bg-ink-50/80 dark:hover:bg-ink-700/25"
                 >
                   <td className="px-4 py-3.5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium">{event.name}</span>
-                      <CategoryBadge category={event.category} />
+                    <div className="flex items-center gap-3">
+                      <EventArtwork category={event.category} title={event.name} showDetails={false} className="h-12 w-16 shrink-0 rounded-lg" />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium">{event.name}</span>
+                          <CategoryBadge category={event.category} />
+                        </div>
+                        <p className="mt-0.5 text-xs text-ink-400">
+                          {event.venue} · {event.eventCode}
+                        </p>
+                      </div>
                     </div>
-                    <p className="mt-0.5 text-xs text-ink-400">
-                      {event.venue} · {event.eventCode}
-                    </p>
                   </td>
                   <td className="hidden px-4 py-3.5 text-ink-500 sm:table-cell dark:text-ink-300">
                     {formatDateTime(event.startsAt)}

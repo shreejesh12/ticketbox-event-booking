@@ -20,6 +20,7 @@ interface FormState {
   startsAt: string;
   price: string;
   seatsAvailable: string;
+  movieId: string;
 }
 
 function emptyState(): FormState {
@@ -34,6 +35,7 @@ function emptyState(): FormState {
     startsAt: toDateTimeInput(inAWeek.toISOString()),
     price: '500',
     seatsAvailable: '100',
+    movieId: '',
   };
 }
 
@@ -46,6 +48,7 @@ function fromEvent(event: Event): FormState {
     startsAt: toDateTimeInput(event.startsAt),
     price: String(event.price),
     seatsAvailable: String(event.seatsAvailable),
+    movieId: event.movieId ? String(event.movieId) : '',
   };
 }
 
@@ -85,6 +88,7 @@ export default function EventFormDialog({ open, event, onClose, onSaved }: Event
       startsAt: start.toISOString(),
       price: Number(form.price),
       seatsAvailable: Number(form.seatsAvailable),
+      movieId: form.category === 'movie' && form.movieId ? Number(form.movieId) : null,
     };
 
     try {
@@ -142,6 +146,18 @@ export default function EventFormDialog({ open, event, onClose, onSaved }: Event
       <Field label="Venue">
         <input className="input" value={form.venue} onChange={(e) => update('venue', e.target.value)} />
       </Field>
+
+      {form.category === 'movie' ? (
+        <Field label="TMDb movie ID" hint="Use the ID from the real TMDb movie page. Only screening details entered by an organiser are bookable.">
+          <input
+            type="number"
+            min={1}
+            className="input"
+            value={form.movieId}
+            onChange={(e) => update('movieId', e.target.value)}
+          />
+        </Field>
+      ) : null}
 
       <Field label="Starts at">
         <input

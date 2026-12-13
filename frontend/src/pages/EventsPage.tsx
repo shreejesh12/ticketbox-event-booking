@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useBookingGate } from '../lib/bookingGate';
-import BookingDialog from '../components/BookingDialog';
 import EventCard from '../components/EventCard';
 import EventArtwork from '../components/EventArtwork';
 import CategoryIllustration, { categoryBackground, type ExploreCategoryId } from '../components/CategoryIllustration';
-import { useToast } from '../components/Toast';
-import { api, type Event, type EventFilters } from '../lib/api';
+import { api, type CatalogueStatus, type Event, type EventFilters } from '../lib/api';
 
 const emptyFilters: EventFilters = { name: '', venue: '', category: '', from: '', to: '', minPrice: '', maxPrice: '' };
 const categoryChoices = [
@@ -16,7 +14,7 @@ const categoryChoices = [
   { id: 'fests', label: 'Fests & Fairs', filter: 'other' },
   { id: 'food', label: 'Food & Drinks', filter: 'other' },
   { id: 'social', label: 'Social Mixers', filter: 'other' },
-  { id: 'screenings', label: 'Screenings', filter: 'theatre' },
+  { id: 'movies', label: 'Movies', filter: 'movie' },
   { id: 'fitness', label: 'Fitness', filter: 'sports' },
   { id: 'conferences', label: 'Conferences', filter: 'conference' },
 ];
@@ -26,18 +24,29 @@ function isFiltered(filters: EventFilters): boolean {
 }
 
 export default function EventsPage() {
-  const { showToast } = useToast();
   const { user, requestBooking } = useBookingGate();
   const [events, setEvents] = useState<Event[]>([]);
   const [filters, setFilters] = useState<EventFilters>(emptyFilters);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [bookingEvent, setBookingEvent] = useState<Event | null>(null);
+  const [catalogueStatus, setCatalogueStatus] = useState<CatalogueStatus | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<ExploreCategoryId | null>(null);
 
   const controllerRef = useRef<AbortController | null>(null);
 
   const hasFilters = useMemo(() => isFiltered(filters), [filters]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void api.catalogueStatus(controller.signal)
+      .then(({ status }) => {
+        if (!controller.signal.aborted) setCatalogueStatus(status);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalogueStatus(null);
+      });
+    return () => controller.abort();
+  }, []);
 
   const load = useCallback(async (activeFilters: EventFilters) => {
     controllerRef.current?.abort();
@@ -127,6 +136,7 @@ export default function EventsPage() {
             <EventArtwork
               category={events[0]?.category ?? 'concert'}
               title={events[0]?.name ?? 'Your next big night'}
+              imageUrl={events[0]?.imageUrl}
               className="aspect-[5/4] w-full rounded-2xl shadow-lift sm:aspect-[4/3]"
             />
             <div className="absolute -bottom-4 right-3 rounded-xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-lift backdrop-blur-md sm:-right-4">
@@ -137,7 +147,7 @@ export default function EventsPage() {
         </div>
       </section>
 
-      <section id="upcoming-events" className="scroll-mt-24 space-y-6 rounded-[1.5rem] bg-white p-4 shadow-sm ring-1 ring-ink-200/50 dark:bg-ink-900/30 dark:ring-ink-700/40 sm:p-6 lg:p-8">
+      <section id="upcoming-events" className="scroll-mt-24 space-y-6 rounded-[1.5rem] bg-white p-4 shadow-card ring-1 ring-ink-200/50 dark:bg-ink-900/65 dark:ring-white/[0.07] sm:p-6 lg:p-8">
         <div>
           <h2 className="font-sans text-2xl font-bold tracking-tight text-ink-950 dark:text-white sm:text-[1.75rem]">Explore Events</h2>
         </div>
@@ -155,15 +165,15 @@ export default function EventsPage() {
                   update('category', selected ? '' : filter);
                 }}
                 aria-pressed={selected}
-                className={`group flex aspect-[0.76] flex-col items-center overflow-hidden rounded-[1.35rem] border bg-gradient-to-b px-3 pb-2 pt-4 text-center shadow-[0_1px_3px_rgba(27,20,32,0.04)] transition duration-200 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink-950 ${
+                className={`group flex aspect-[0.76] flex-col items-center overflow-hidden rounded-[1.35rem] border bg-gradient-to-b px-3 pb-2 pt-4 text-center shadow-[0_1px_3px_rgba(27,32,20,0.05)] transition duration-200 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-ink-950 ${
                   categoryBackground(categoryId)
                 } ${
                   selected
-                    ? 'border-[#b87bd1] ring-2 ring-[#dabbe8]/60'
-                    : 'border-[#eadff0] hover:border-[#d3b1e0] dark:border-[#eadff0]'
+                    ? 'border-brand-400 ring-2 ring-brand-300/50'
+                    : 'border-brand-100 hover:border-brand-300 dark:border-ink-700 dark:hover:border-brand-500/60'
                 }`}
               >
-                <span className="flex min-h-10 items-center justify-center font-sans text-sm font-semibold leading-tight text-ink-800">
+                <span className="flex min-h-10 items-center justify-center font-sans text-sm font-semibold leading-tight text-ink-800 dark:text-ink-100">
                   {label}
                 </span>
                 <span className="mt-auto block h-[115px] w-full sm:h-[130px]">
@@ -259,9 +269,14 @@ export default function EventsPage() {
             {error}
           </p>
         ) : null}
+        {!loading && !error && !hasFilters && catalogueStatus && !catalogueStatus.ticketmasterConfigured ? (
+          <div className="rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-ink-700">
+            Real Ticketmaster listings are not configured. Add <code className="font-mono">TICKETMASTER_API_KEY</code> to <code className="font-mono">backend/.env</code>; no sample events are displayed.
+          </div>
+        ) : null}
 
         {loading ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {[0, 1, 2, 3, 4, 5].map((key) => (
               <div key={key} className="overflow-hidden rounded-2xl border border-ink-200 bg-white dark:border-ink-700/70 dark:bg-ink-800">
                 <div className="aspect-[16/10] animate-pulse bg-ink-100 dark:bg-ink-700" />
@@ -274,8 +289,10 @@ export default function EventsPage() {
           </div>
         ) : error ? null : events.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ink-300 bg-white/70 px-6 py-12 text-center dark:border-ink-600 dark:bg-ink-900/60">
-            <p className="font-display text-2xl tracking-tight">No events match just yet.</p>
-            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">Try a wider date or price range, or clear your filters.</p>
+            <p className="font-display text-2xl tracking-tight">{hasFilters ? 'No events match just yet.' : 'No current event listings for Mumbai.'}</p>
+            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
+              {hasFilters ? 'Try a wider date or price range, or clear your filters.' : 'The listing feed may have no events right now. No sample events are shown.'}
+            </p>
             {hasFilters ? (
               <button type="button" className="btn-outline mt-5" onClick={clearFilters}>
                 Clear filters
@@ -283,27 +300,19 @@ export default function EventsPage() {
             ) : null}
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {events.map((event) => (
               <EventCard
                 key={event.id}
                 event={event}
                 isAuthenticated={Boolean(user)}
-                onBook={(selected) => requestBooking(selected, setBookingEvent)}
+                onBook={requestBooking}
               />
             ))}
           </div>
         )}
       </section>
 
-      <BookingDialog
-        event={bookingEvent}
-        onClose={() => setBookingEvent(null)}
-        onBooked={(message) => {
-          showToast(message, 'success');
-          void load(filters);
-        }}
-      />
     </div>
   );
 }

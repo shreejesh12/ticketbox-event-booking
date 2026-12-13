@@ -4,6 +4,7 @@ import AuthShell from '../components/AuthShell';
 import Field from '../components/Field';
 import { useAuth } from '../context/AuthContext';
 import { authReturnTo } from '../lib/bookingGate';
+import SocialSignIn from '../components/SocialSignIn';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -11,6 +12,7 @@ export default function LoginPage() {
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -22,7 +24,7 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      await login(email.trim(), password);
+      await login(email.trim(), password, remember);
       navigate(from, { replace: true });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Could not sign in');
@@ -32,10 +34,10 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthShell fullBleed>
-      <p className="eyebrow font-mono text-brand-700 dark:text-brand-300">Welcome back</p>
-      <h1 className="mt-1 font-display text-[2rem] leading-tight tracking-tight">Sign in</h1>
-      <p className="mt-1 text-sm text-ink-500 dark:text-ink-300">Sign in when you’re ready to book a seat or manage your tickets.</p>
+    <AuthShell>
+      <p className="eyebrow font-mono text-brand-700">WELCOME BACK</p>
+      <h2 className="mt-1 font-sans text-3xl font-semibold leading-tight tracking-tight">Sign in</h2>
+      <p className="mt-1 text-sm text-ink-500">Sign in when you’re ready to book or manage your tickets.</p>
 
       <form className="mt-5 space-y-4" onSubmit={onSubmit}>
         <Field label="Email">
@@ -60,6 +62,11 @@ export default function LoginPage() {
           />
         </Field>
 
+        <label className="flex items-center gap-2 text-sm text-ink-600">
+          <input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} className="h-4 w-4 accent-brand-600" />
+          Remember me on this device
+        </label>
+
         {error ? (
           <p className="rounded-xl bg-danger-500/10 px-4 py-3 text-sm font-medium text-danger-500 ring-1 ring-danger-500/20">
             {error}
@@ -71,18 +78,20 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <p className="mt-4 text-sm text-ink-500 dark:text-ink-300">
+      <SocialSignIn />
+
+      <p className="mt-4 text-center text-sm text-ink-500">
         New here?{' '}
-        <Link to="/register" state={{ from }} className="font-semibold text-brand-600 underline-offset-2 hover:underline dark:text-brand-300">
+        <Link to="/register" state={{ from }} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
           Create an account
         </Link>
       </p>
 
-      <div className="mt-4 border-t border-dashed border-ink-300 pt-3 text-xs text-ink-500 dark:border-ink-600 dark:text-ink-300">
-        <p className="eyebrow text-ink-600 dark:text-ink-200">Demo accounts</p>
-        <p className="mt-1.5 font-mono">user@ticketbox.dev · User@12345</p>
+      <details className="mt-4 border-t border-dashed border-ink-200 pt-3 text-xs text-ink-500">
+        <summary className="cursor-pointer font-semibold text-ink-600">Demo accounts</summary>
+        <p className="mt-2 font-mono">user@ticketbox.dev · User@12345</p>
         <p className="font-mono">admin@ticketbox.dev · Admin@12345</p>
-      </div>
+      </details>
     </AuthShell>
   );
 }

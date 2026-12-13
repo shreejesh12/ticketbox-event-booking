@@ -7,8 +7,12 @@ A full-stack event ticket booking application: visitors explore events without a
 ## What it does
 
 - **Accounts.** Register and sign in. Passwords are hashed with bcrypt, sessions are stateless JWTs, and booking, cancellations and account-specific routes require a valid token.
-- **Browse.** Anyone can explore upcoming events, filter by category, search by name, venue, date range or price, and open event details without signing in.
-- **Book.** Sign in when you are ready to reserve tickets. The button is disabled when an event is sold out or has already started.
+- **Browse.** Anyone can explore real Mumbai events from Ticketmaster and currently playing movies from TMDb, filter event listings, and open details without signing in. There are no fictional fallback listings.
+- **Book.** Movies, concerts and theatre use assigned seats; sports and other events use ticket quantities. Choose a demo card, UPI or pay-at-venue option; no payment credentials are collected and no money is processed.
+- **Real movie screenings.** TMDb supplies movie metadata and artwork, not cinema showtimes. Admins can add verified screening sessions and link them to the movie's TMDb ID.
+- **Sign in.** Password accounts plus optional Google and Microsoft OAuth, enabled only when provider credentials are configured.
+- **Tickets.** View an entry QR code and print or save a ticket. Booking history is split into upcoming and past.
+- **Account.** Edit your name and phone number, save movies, and manage local preferences. Only the selected demo payment option is stored; card or UPI details are never collected.
 - **Cancel.** A booking can be cancelled by the person who made it, before the event starts, and the seats go back on sale. Cancelling twice is refused.
 - **Admin.** Create, edit and delete events, and add seats to an event that is selling.
 - **Light and dark themes**, responsive down to a 375px phone, with the theme remembered between visits.
@@ -20,7 +24,7 @@ A full-stack event ticket booking application: visitors explore events without a
 | Backend | Node.js 22, TypeScript, Express |
 | Database | SQLite (file-based) through better-sqlite3 |
 | Auth | JWT with bcrypt password hashing |
-| Tests | Jest with Supertest, 84 tests |
+| Tests | Jest with Supertest, 105 tests |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, React Router |
 
 ## Repository layout
@@ -28,19 +32,19 @@ A full-stack event ticket booking application: visitors explore events without a
 ```
 backend/
   src/
-    routes/       auth, events, bookings, health
-    services/     business rules, one module per area
+    routes/       auth, catalogue, events, bookings, health
+    services/     business rules and external catalogue adapters
     middleware/   the auth guard and the admin check
     db.ts         connection, migrations, test reset
-  migrations/    001_init.sql, the whole schema
+  migrations/    001-004, schema, seats, catalogue metadata and OAuth identities
   scripts/       migrate.ts, seed.ts
-  tests/         15 suites, 84 tests
+  tests/         17 suites, 105 tests
 frontend/
   src/
-    pages/        login, register, events, my bookings, admin
+    pages/        landing, events, movies, shows, seat booking, account, admin
     components/   layout, cards, dialogs, toasts, theme toggle
     context/      auth context
-    lib/          API client, formatters, category styles
+    lib/          API client, formatters, category styles, saved events
 docs/
   screenshots/    the images in this README
   test-report.md  the output of the final test run
@@ -59,11 +63,15 @@ Prerequisites: Node.js 22.x, and npm.
 cd backend
 npm install
 npm run migrate               # create the SQLite database and schema
-npm run seed                  # optional: demo accounts and nine events
+npm run seed                  # optional: demo accounts only; no sample event listings
 npm run dev                   # http://localhost:4000
 ```
 
-The local default database is `backend/data/app.db`. For anything other than local testing, set `JWT_SECRET` to a long random value through the host or a private environment file. Never commit that file.
+Copy `backend/.env.example` to `backend/.env` and configure the provider values you want to use. Copy `frontend/.env.example` to `frontend/.env` for Google/Microsoft public client IDs. Keep all provider secrets in `backend/.env`; never commit `.env` files.
+
+Ticketmaster requires `TICKETMASTER_API_KEY`; the app requests events for Mumbai, India. Ticketmaster may return no results for this region, in which case the app shows an explicit empty state. TMDb requires `TMDB_ACCESS_TOKEN` for real movie data and posters. The TMDb API does not provide cinema schedules; add verified sessions from the admin area and set the matching TMDb movie ID. Google requires `GOOGLE_CLIENT_ID` on the backend and `VITE_GOOGLE_CLIENT_ID` on the frontend. Microsoft requires `MICROSOFT_CLIENT_ID` and `MICROSOFT_TENANT_ID` in both environments. OAuth buttons remain unavailable until configured.
+
+The local default database is `backend/data/app.db`. For anything other than local testing, set `JWT_SECRET` to a long random value through the host or a private environment file.
 
 Check it is up:
 
@@ -86,7 +94,7 @@ The Vite dev proxy sends `/api` to the backend. If your frontend and API are hos
 
 ### Demo accounts
 
-The seed script creates two accounts and nine upcoming events:
+The seed script creates two demo accounts and does not create fictional listings:
 
 | Role | Email | Password |
 | --- | --- | --- |
@@ -97,13 +105,13 @@ The seed script creates two accounts and nine upcoming events:
 
 ```bash
 cd backend
-npm test                      # 88 tests, 15 suites
+npm test                      # 105 tests, 17 suites
 npm run test:coverage         # with a coverage table
 ```
 
-Current state: **88 passing**, statement coverage 96.1%, function coverage 100%. The full output of the final run is in [docs/test-report.md](docs/test-report.md).
+Current state: **105 passing**. Coverage details are in [docs/test-report.md](docs/test-report.md).
 
-The suite covers the auth flow and the guard, event CRUD with the admin rules and the unique event code, every search filter, booking with seat accounting and ticket validation, seat top-up, the caller's own bookings, cancellation rules, the shared error shape, and the race for the last seat. `DEVELOPMENT.md` maps each business rule to the test that pins it.
+The suite covers auth and profile updates, event CRUD and search, assigned-seat booking and release, ticket validation, cancellation rules, migration re-runs, and the race for the last seat. `DEVELOPMENT.md` maps each business rule to the test that pins it.
 
 ## API
 
@@ -114,16 +122,23 @@ All routes are under `/api`. Event browsing routes, register, login, and health 
 | GET | /health | Public | `{ "status": "ok" }` |
 | POST | /auth/register | Public | `{ name, email, password }` returns `{ token, user }` |
 | POST | /auth/login | Public | `{ email, password }` returns `{ token, user }` |
+| POST | /auth/oauth/google | Public | `{ credential }`; verifies the Google ID token on the server |
+| POST | /auth/oauth/microsoft | Public | `{ credential }`; verifies the Microsoft Graph identity on the server |
 | GET | /auth/me | Token | The signed-in user |
+| PATCH | /auth/me | Token | Update `{ name, phone }` |
 | GET | /events | Public | Upcoming events, soonest first |
 | GET | /events/search | Public | `name`, `venue`, `category`, `from`, `to`, `minPrice`, `maxPrice` |
+| GET | /catalogue/status | Public | Configured provider status and catalogue city |
+| GET | /catalogue/movies | Public | TMDb currently-playing movies for India |
+| GET | /catalogue/movies/:id | Public | TMDb movie detail, cast, credits and official trailer |
 | GET | /events/:id | Public | One event |
+| GET | /events/:id/seats | Public | Seat labels already reserved |
 | POST | /events | Admin | `{ eventCode, name, venue, category, startsAt, price, seatsAvailable }` |
 | PUT | /events/:id | Admin | Any subset of the fields above |
 | DELETE | /events/:id | Admin | 204 on success |
-| POST | /events/:id/book | Token | `{ tickets }` |
+| POST | /events/:id/book | Token | `{ tickets, seats?, paymentMethod? }`; payment options are demo-only |
 | POST | /events/:id/add-seats | Admin | `{ seats }` |
-| GET | /bookings/me | Token | The caller's bookings, with their event |
+| GET | /bookings/me | Token | The caller's bookings, event details and assigned seats |
 | POST | /bookings/:id/cancel | Owner | Returns the seats |
 
 Errors are always the same shape, with a message a person can read:
@@ -136,6 +151,9 @@ Errors are always the same shape, with a message a person can read:
 
 - An event code is unique, case-insensitively, on create and on update. A clash is a 409 with the code in the message.
 - Tickets must be a whole number of at least 1 and no more than the seats available. Anything else is a 400 and the seats do not move.
+- Assigned seats must be valid, unique and available. Cancelling a booking releases its assigned seats.
+- Ticketmaster event inventory and the seat map are simulated. The official event page remains the source for actual availability.
+- Movie metadata and artwork are from TMDb; movie bookings exist only for organiser-entered screening sessions linked by TMDb ID.
 - An event that has already started cannot be booked, and a booking for it cannot be cancelled.
 - A booking stores the user, the event, the ticket count, the total price at the time of booking, the booking time and a status. A later price change does not rewrite history.
 - Only the person who booked can cancel. A booking cannot be cancelled twice, and cancelling returns the seats.

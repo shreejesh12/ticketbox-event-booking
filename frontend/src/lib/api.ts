@@ -17,6 +17,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  phone: string;
   role: Role;
 }
 
@@ -30,6 +31,11 @@ export interface Event {
   price: number;
   seatsAvailable: number;
   createdAt: string;
+  source?: string;
+  imageUrl?: string | null;
+  externalUrl?: string | null;
+  description?: string;
+  movieId?: number | null;
 }
 
 export interface Booking {
@@ -40,6 +46,8 @@ export interface Booking {
   totalPrice: number;
   bookedAt: string;
   status: BookingStatus;
+  seats: string[];
+  paymentMethod: string;
   event: {
     id: number;
     eventCode: string;
@@ -64,6 +72,35 @@ export interface EventInput {
   startsAt: string;
   price: number;
   seatsAvailable: number;
+  movieId?: number | null;
+}
+
+export interface Movie {
+  id: number;
+  title: string;
+  overview: string;
+  posterUrl: string | null;
+  backdropUrl: string | null;
+  releaseDate: string;
+  originalLanguage: string;
+  voteAverage: number;
+  genreIds: number[];
+}
+
+export interface MovieDetails extends Movie {
+  genres: string[];
+  runtime: number | null;
+  cast: Array<{ id: number; name: string; character: string }>;
+  director: string | null;
+  trailerUrl: string | null;
+}
+
+export interface CatalogueStatus {
+  city: string;
+  ticketmasterConfigured: boolean;
+  tmdbConfigured: boolean;
+  googleConfigured: boolean;
+  microsoftConfigured: boolean;
 }
 
 export interface EventFilters {
@@ -79,14 +116,14 @@ export interface EventFilters {
 const TOKEN_KEY = 'ticketbox.token';
 
 export function getToken(): string | null {
-  return window.localStorage.getItem(TOKEN_KEY);
+  return window.localStorage.getItem(TOKEN_KEY) ?? window.sessionStorage.getItem(TOKEN_KEY);
 }
 
-export function setToken(token: string | null): void {
+export function setToken(token: string | null, remember = true): void {
+  window.localStorage.removeItem(TOKEN_KEY);
+  window.sessionStorage.removeItem(TOKEN_KEY);
   if (token) {
-    window.localStorage.setItem(TOKEN_KEY, token);
-  } else {
-    window.localStorage.removeItem(TOKEN_KEY);
+    (remember ? window.localStorage : window.sessionStorage).setItem(TOKEN_KEY, token);
   }
 }
 
@@ -134,14 +171,32 @@ export const api = {
   login: (input: { email: string; password: string }) =>
     request<AuthResponse>('/auth/login', { method: 'POST', body: JSON.stringify(input) }),
 
+  googleSignIn: (credential: string) =>
+    request<AuthResponse>('/auth/oauth/google', { method: 'POST', body: JSON.stringify({ credential }) }),
+
+  microsoftSignIn: (credential: string) =>
+    request<AuthResponse>('/auth/oauth/microsoft', { method: 'POST', body: JSON.stringify({ credential }) }),
+
   me: () => request<{ user: User }>('/auth/me'),
 
+  updateProfile: (input: { name: string; phone: string }) =>
+    request<{ user: User }>('/auth/me', { method: 'PATCH', body: JSON.stringify(input) }),
+
   listEvents: (signal?: AbortSignal) => request<{ events: Event[] }>('/events', { signal }),
+
+  catalogueStatus: (signal?: AbortSignal) => request<{ status: CatalogueStatus }>('/catalogue/status', { signal }),
+
+  listMovies: (signal?: AbortSignal) => request<{ movies: Movie[] }>('/catalogue/movies', { signal }),
+
+  getMovie: (id: number, signal?: AbortSignal) => request<{ movie: MovieDetails }>(`/catalogue/movies/${id}`, { signal }),
 
   searchEvents: (filters: EventFilters, signal?: AbortSignal) =>
     request<{ events: Event[] }>(`/events/search${queryString(filters)}`, { signal }),
 
   getEvent: (id: number, signal?: AbortSignal) => request<{ event: Event }>(`/events/${id}`, { signal }),
+
+  eventSeats: (id: number, signal?: AbortSignal) =>
+    request<{ seats: string[] }>(`/events/${id}/seats`, { signal }),
 
   createEvent: (input: EventInput) =>
     request<{ event: Event }>('/events', { method: 'POST', body: JSON.stringify(input) }),
@@ -154,10 +209,10 @@ export const api = {
   addSeats: (id: number, seats: number) =>
     request<{ event: Event }>(`/events/${id}/add-seats`, { method: 'POST', body: JSON.stringify({ seats }) }),
 
-  book: (eventId: number, tickets: number) =>
+  book: (eventId: number, tickets: number, seats?: string[], paymentMethod?: string) =>
     request<{ booking: Booking }>(`/events/${eventId}/book`, {
       method: 'POST',
-      body: JSON.stringify({ tickets }),
+      body: JSON.stringify({ tickets, ...(seats ? { seats } : {}), ...(paymentMethod ? { paymentMethod } : {}) }),
     }),
 
   myBookings: () => request<{ bookings: Booking[] }>('/bookings/me'),

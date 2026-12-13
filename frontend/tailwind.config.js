@@ -5,20 +5,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Deep forest green accents over warm, nearly-black graphite.
         brand: {
-          50: '#f4f8e9', 100: '#e6efcf', 200: '#d0e1aa', 300: '#b4cf7a',
-          400: '#91b34f', 500: '#6e9138', 600: '#55752c', 700: '#405b24',
-          800: '#30451d', 900: '#243517',
+          50: '#f1f5f7', 100: '#e2eaed', 200: '#c8d6db', 300: '#a4bac2',
+          400: '#6d8b98', 500: '#2F4858', 600: '#263f4e', 700: '#203542',
+          800: '#192b35', 900: '#13232b',
         },
         ink: {
-          50: '#f1f2eb', 100: '#e4e6d9', 200: '#c9cdb8', 300: '#a9ae95',
-          400: '#7b826c', 500: '#606652', 600: '#494f41', 700: '#34382f',
-          800: '#23271f', 900: '#171b16', 950: '#0e120d',
+          50: '#faf8f3', 100: '#f2efe8', 200: '#e1e4e3', 300: '#c2cbcc',
+          400: '#9aa8aa', 500: '#748387', 600: '#58686d', 700: '#3f5055',
+          800: '#2b3b40', 900: '#1d2b30', 950: '#121c20',
         },
-        white: '#f7f5eb',
+        white: '#fffdf8',
         success: {
-          500: '#548548',
+          500: '#28745f',
         },
         danger: {
           300: '#e3a49b',
@@ -45,11 +44,11 @@ export default {
         '2xl': '1.15rem',
       },
       boxShadow: {
-        card: '0 1px 2px rgba(8, 15, 8, 0.16), 0 8px 24px -16px rgba(8, 15, 8, 0.4)',
-        lift: '0 18px 48px -22px rgba(4, 10, 5, 0.65), 0 3px 12px -4px rgba(4, 10, 5, 0.3)',
-        btn: 'inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 6px rgba(30, 48, 18, 0.4)',
-        'btn-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 18px -8px rgba(30, 48, 18, 0.62)',
-        'btn-press': 'inset 0 1px 2px rgba(24, 39, 15, 0.45)',
+        card: '0 1px 2px rgba(5, 12, 7, 0.18), 0 8px 24px -16px rgba(5, 12, 7, 0.48)',
+        lift: '0 20px 52px -24px rgba(2, 8, 4, 0.72), 0 4px 14px -5px rgba(2, 8, 4, 0.38)',
+        btn: 'inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 8px rgba(5, 12, 7, 0.25)',
+        'btn-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 9px 22px -8px rgba(5, 12, 7, 0.38)',
+        'btn-press': 'inset 0 1px 2px rgba(5, 12, 7, 0.32)',
       },
       keyframes: {
         'rise-in': {
